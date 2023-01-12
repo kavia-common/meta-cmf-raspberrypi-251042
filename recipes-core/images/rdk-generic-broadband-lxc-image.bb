@@ -25,7 +25,6 @@ IMAGE_INSTALL_append_container = " \
 
 inherit extrausers
 inherit file-owners-and-permissions
-inherit image_container_generator
 
 require add-users-groups-file-owners-and-permissions-broadband.inc
 require recipes-core/images/add-non-root-user-group.inc
