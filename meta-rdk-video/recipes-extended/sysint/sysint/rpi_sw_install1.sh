@@ -33,7 +33,6 @@ tftpDownload () {
  fi
 
  cd ..
-
  mkdir -p imagedwnld
  cd imagedwnld
  echo "Downloading $cloudFWFile ..."
@@ -50,7 +49,7 @@ if [ "$(ls -A $pwd)" ]; then
   echo "checksum file to download with actual path is $cloudcsfile_path"
   cloudcs=`cat $cloudcsfile_path | cut -f 1 -d ' '`
   echo "cloudcs:cloud download md5sum file version is:$cloudcs"
-  devcs=`md5sum /extblock/tftpimage/imagedwnld/rdk* | cut -f 1 -d " "`       
+  devcs=`sha256sum /extblock/tftpimage/imagedwnld/rdk* | cut -f 1 -d " "`       
   echo "devcs:image download checksum md5sum file version is:$devcs"
                                    
  if [ "$devcs" = "$cloudcs" ]; then
@@ -83,7 +82,7 @@ httpDownload () {
     mkdir -p checksum
     cd checksum
     check_sum=$(echo "$cloudFWFile" | cut -f 1 -d '.')
-    check_sum_file="${check_sum}.txt"
+    check_sum_file="${check_sum}_hmac.txt"
     echo "HTTP CURL URL is curl -w %{http_code} '$cloudFWLocation/$check_sum_file' -o '$check_sum_file'"
     eval curl -w %{http_code} '$cloudFWLocation/$check_sum_file' -o '$check_sum_file'
     sleep 10
@@ -106,7 +105,7 @@ httpDownload () {
           echo "checksum file to download with actual path is $cloudcsfile_path"
           cloudcs=`cat $cloudcsfile_path | cut -f 1 -d ' '`
           echo "cloudcs:cloud download md5sum file version is:$cloudcs"
-          devcs=`md5sum /extblock/httpimage/imagedwnld/rdk* | cut -f 1 -d " "`
+          devcs=`sha256sum /extblock/httpimage/imagedwnld/$cloudFWFile | cut -f 1 -d " "`
           echo "devcs:image download checksum md5sum file version is:$devcs"
           if [ "$devcs" = "$cloudcs" ]; then
              echo "md5sum matches !!"
@@ -126,7 +125,6 @@ httpDownload () {
     rm -rf checksum
     return $ret
 }
-
 mkdir -p /extblock
 fs_chk_cnt=`df -T /dev/mmcblk0p3 | grep -c "ext4"`
 
