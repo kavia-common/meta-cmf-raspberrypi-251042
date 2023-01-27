@@ -15,7 +15,7 @@ IMAGE_INSTALL_append = " ${SYSTEMD_TOOLS}"
 IMAGE_INSTALL_append = " e2fsprogs breakpad-staticdev"
 
 #Opensync Integration in RPI4 32bit
-IMAGE_INSTALL_append_raspberrypi4 = " mt76"
+IMAGE_INSTALL_append_raspberrypi4 = " mt76 opensync openvswitch"
 
 #nodejs support on RPI 
 IMAGE_INSTALL_append_morty = " \
