@@ -21,6 +21,7 @@ DISTRO_FEATURES_append = " build_rne"
 DISTRO_FEATURES_append = " rdk-oss-ssa"
 
 DISTRO_FEATURES_append = " ctrlm"
+DISTRO_FEATURES_append = " vendor_class_id_feature"
 DISTRO_FEATURES_append = " ctrlm_voice_sdk"
 DISTRO_FEATURES_append = " blercudaemon"
 
