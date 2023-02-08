@@ -15,6 +15,9 @@ SRC_URI_append = " 		 \
     file://hostapd_start.sh \
     file://defconfig \
     file://backup_checkup_hostapd.sh \
+    file://hostapd-*.conf \
+    file://hostapd_init.sh \
+    file://hostapd_opensync.sh \
 "
 SRC_URI_append_extender = " \
     file://nl80211-relax-bridge-setup.patch \
@@ -37,13 +40,20 @@ do_install_append() {
     install -m 755 ${WORKDIR}/hostapd1.conf ${D}/usr/ccsp/wifi/
     install -m 755 ${WORKDIR}/hostapd4.conf ${D}/usr/ccsp/wifi/
     install -m 755 ${WORKDIR}/hostapd5.conf ${D}/usr/ccsp/wifi/
+    install -m 755 ${WORKDIR}/hostapd-*.conf ${D}/usr/ccsp/wifi/
     install -m 755 ${WORKDIR}/sec_file.txt ${D}${sysconfdir}
     install -m 755 ${WORKDIR}/bw_file.txt ${D}${sysconfdir}
     install -m 644 ${WORKDIR}/hostapd.service ${D}${systemd_unitdir}/system/
     install -m 755 ${WORKDIR}/hostapd_start.sh ${D}${prefix}/hostapd/
+    install -m 755 ${WORKDIR}/hostapd_init.sh ${D}${prefix}/hostapd/
+    install -m 755 ${WORKDIR}/hostapd_opensync.sh ${D}${prefix}/hostapd/
     install -m 755 ${WORKDIR}/backup_checkup_hostapd.sh  ${D}${prefix}/hostapd/
     touch ${D}${sysconfdir}/hostapd/hostapd0.psk
     touch ${D}${sysconfdir}/hostapd/hostapd1.psk
+}
+
+do_install_append_aarch64() {
+    sed -i "s/ExecStart=\/bin\/sh -c '\/usr\/hostapd\/hostapd_init.sh'/ExecStart=\/bin\/sh -c '\/usr\/hostapd\/hostapd_start.sh'/g"  ${D}${systemd_unitdir}/system/hostapd.service     	
 }
 
 do_install_extender() {
@@ -75,6 +85,7 @@ FILES_${PN} += " \
 	${prefix}/ccsp/wifi/hostapd1.conf \
 	${prefix}/ccsp/wifi/hostapd4.conf \
 	${prefix}/ccsp/wifi/hostapd5.conf \
+	${prefix}/ccsp/wifi/hostapd-*.conf \
 "
 
 FILES_${PN}_extender += " \

@@ -6,5 +6,4 @@ After=CcspPandMSsp.service
 [Service]
 Type=forking
 #PIDFile=/run/hostapd.pid
-ExecStart=/bin/sh -c '/usr/hostapd/hostapd_start.sh'
-
+ExecStart=/bin/sh -c '/usr/hostapd/hostapd_init.sh'
