@@ -55,6 +55,7 @@ do_install_append_client() {
     common_install
 
     rm -rf ${D}${systemd_unitdir}/system/dropbear.service
+    sed -i 's#. /etc/authService.conf##g' ${D}${base_libdir}/rdk/getPartnerId.sh
 
     if [ -f ${D}${sysconfdir}/mc-device.properties ]; then
         mv ${D}${sysconfdir}/mc-device.properties ${D}${sysconfdir}/device.properties
