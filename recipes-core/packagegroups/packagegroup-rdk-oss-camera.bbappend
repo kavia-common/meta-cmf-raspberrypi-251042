@@ -31,4 +31,5 @@ RDEPENDS_packagegroup-rdk-oss-camera_append_dunfell = " \
                         pwstream \
                         webrtc \
 			media-session \
+			wireplumber \
 "
