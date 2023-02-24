@@ -111,4 +111,7 @@ DISTRO_FEATURES_append = " rdkb_extender"
 # RDKB-44824: CoreNetLib move bb file location
 DISTRO_FEATURES_append = " core-net-lib"
 
+# DKBDEV-1455 : Support Broadband DAC
+DISTRO_FEATURES_append = " dac"
+
 SESSIONMGR_WS_RPC_ENABLE = "1"
