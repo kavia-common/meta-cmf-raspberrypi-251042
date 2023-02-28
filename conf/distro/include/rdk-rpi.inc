@@ -114,4 +114,7 @@ DISTRO_FEATURES_append = " core-net-lib"
 # DKBDEV-1455 : Support Broadband DAC
 DISTRO_FEATURES_append = " dac"
 
+# REFPLTB-1775: Sky team's fix for erouter0 IP issue
+DISTRO_FEATURES_append_dunfell = " RbusBuildFlagEnable"
+
 SESSIONMGR_WS_RPC_ENABLE = "1"
