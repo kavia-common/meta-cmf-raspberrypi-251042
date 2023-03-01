@@ -50,6 +50,9 @@ do_install_append() {
    <Record name="eRT.com.cisco.spvtg.ccsp.webpa.Device.X_RDK_WebConfig.RfcEnable" type="astr">false</Record> \
    <Record name="eRT.com.cisco.spvtg.ccsp.webpa.WebConfigRfcEnable" type="astr">false</Record>' ${D}/usr/ccsp/config/bbhm_def_cfg.xml
 
+   sed -i '/16.vAPStatsEnable/a \
+   <Record name="dmsb.device.deviceinfo.X_RDKCENTRAL-COM_WHIX.RxRetryList" type="astr">1,2,5,6,9,10</Record>' ${D}/usr/ccsp/config/bbhm_def_cfg.xml
+
    # Add distro feature for changes below
    sed -i '/webpa.WebConfigRfcEnable/a \
    <!-- Ethernet interfaces of Raspberry Pi --> \
