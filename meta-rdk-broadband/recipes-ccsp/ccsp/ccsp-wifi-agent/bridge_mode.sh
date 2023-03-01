@@ -10,8 +10,8 @@ PRIVATE_WIFI_5G=`cat /nvram/hostapd1.conf | grep interface= | head -n1 | cut -d 
 echo "BRIDGE MODE is $BRIDGE_MODE"
 if [ "$BRIDGE_MODE" = "bridge-static" ] ; then
 	sysevent set lan-stop
-	ifconfig $PRIVATE_WIFI_2G down
-	ifconfig $PRIVATE_WIFI_5G down 
+        hostapd_cli -i$PRIVATE_WIFI_2G disable
+	hostapd_cli -i$PRIVATE_WIFI_5G disable
 	ps aux | grep hostapd1 | grep -v grep | awk '{print $1}' | xargs kill -9
 	ps aux | grep hostapd0 | grep -v grep | awk '{print $1}' | xargs kill -9
 else
@@ -42,9 +42,8 @@ echo "wireless interface names : $pri_wifi_2g $pri_wifi_5g $pub_wifi_2g $pub_wif
 Disable_WiFi ()
 {              
          wifi_status=`ifconfig $1 | grep RUNNING  | wc -l`
-         echo "wifi_status is $wifi_status $1"                  
          if  [ $wifi_status == 1 ] ; then
-             ifconfig $1 down               
+             hostapd_cli -i$1 disable               
          fi    
 }          
 

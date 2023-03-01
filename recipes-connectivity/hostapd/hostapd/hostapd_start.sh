@@ -54,7 +54,7 @@ update_wirelessinterface_private_wifi_2G () {
 	echo "wireless old private wifi 2G interface $wifi_oldinterface"
 	sed -i "s/$wifi_oldinterface/interface=$1/g" /nvram/hostapd0.conf 
 	sleep 2
-	hostapd -B -P /run/hostapd.pid /nvram/hostapd0.conf
+#	hostapd -B -P /run/hostapd.pid /nvram/hostapd0.conf
 }
 
 update_wirelessinterface_private_wifi_5G () {
@@ -62,7 +62,7 @@ update_wirelessinterface_private_wifi_5G () {
 	echo "wireless old private wifi 5G interface $wifi_oldinterface" 
 	sed -i "s/$wifi_oldinterface/interface=$1/g" /nvram/hostapd1.conf 
 	sleep 2
-	hostapd -B -P /run/hostapd.pid /nvram/hostapd1.conf 
+#	hostapd -B -P /run/hostapd.pid /nvram/hostapd1.conf 
 }
 
 update_wirelessinterface_public_wifi_2G () {
@@ -70,7 +70,7 @@ update_wirelessinterface_public_wifi_2G () {
 	echo "wireless old public wifi 2G interface $wifi_oldinterface" 
 	sed -i "s/$wifi_oldinterface/interface=$1/g" /nvram/hostapd4.conf 
 	sleep 2
-	hostapd -B -P /run/hostapd.pid /nvram/hostapd4.conf
+#	hostapd -B -P /run/hostapd.pid /nvram/hostapd4.conf
 }
 
 update_wirelessinterface_public_wifi_5G () {
@@ -78,7 +78,7 @@ update_wirelessinterface_public_wifi_5G () {
 	echo "wireless old public wifi 2G interface $wifi_oldinterface" 
 	sed -i "s/$wifi_oldinterface/interface=$1/g" /nvram/hostapd5.conf 
 	sleep 2
-	hostapd -B -P /run/hostapd.pid /nvram/hostapd5.conf 
+#	hostapd -B -P /run/hostapd.pid /nvram/hostapd5.conf 
 }
 	
 
@@ -390,6 +390,23 @@ else
 	echo " No wireless Interfaces"
 fi
 
+#To start hostapd in global mode                                                                                      
+/usr/sbin/hostapd -g /var/run/hostapd/global -B -P /var/run/hostapd-global.pid                                        
+     
+WLAN24G=`cat /nvram/hostapd0.conf | grep interface= | head -n1 | cut -d '=' -f2`
+PWLAN24G=`cat /nvram/hostapd4.conf | grep interface= | head -n1 | cut -d '=' -f2`
+WLAN5G=`cat /nvram/hostapd1.conf | grep interface= | head -n1 | cut -d '=' -f2`                                                                                                                 
+PWLAN5G=`cat /nvram/hostapd5.conf | grep interface= | head -n1 | cut -d '=' -f2`             
+                                                                                                    
+PHY_2G=`iw $WLAN24G info | grep phy | cut -d ' ' -f2`                                                                 
+PPHY_2G=`iw $PWLAN24G info | grep phy | cut -d ' ' -f2`                                                                 
+PHY_5G=`iw $WLAN5G info | grep phy | cut -d ' ' -f2`                                                                  
+PPHY_5G=`iw $PWLAN5G info | grep phy | cut -d ' ' -f2`                                                                  
+                                                                                                           
+hostapd_cli -i global raw ADD bss_config=$PHY_2G:/nvram/hostapd0.conf                                                 
+hostapd_cli -i global raw ADD bss_config=$PHY_5G:/nvram/hostapd1.conf  
+hostapd_cli -i global raw ADD bss_config=$PPHY_2G:/nvram/hostapd4.conf                                                 
+hostapd_cli -i global raw ADD bss_config=$PPHY_5G:/nvram/hostapd5.conf  
 
 #knowning the current status of private and public wifi
 if [ ! -f "/var/Get5gssidEnable.txt" ]; then
@@ -414,24 +431,24 @@ fi
 
 Disabling_XfinityWiFi ()
 {
-	hostapd_cli -p /var/run/hostapd$2 -i $1 SET ignore_broadcast_ssid 1
-	hostapd_cli -p /var/run/hostapd$2 -i $1 DISABLE
-	hostapd_cli -p /var/run/hostapd$2 -i $1 ENABLE
+	hostapd_cli  -i $1 SET ignore_broadcast_ssid 1
+	hostapd_cli  -i $1 disable
+	hostapd_cli  -i $1 enable
 }
 
 sleep 3  #for xfinity-wifi feature
 if [ "$HOTSPOT_ENABLE" -eq 0 ]; then
         wifi_oldinterface=`cat /nvram/hostapd4.conf | grep interface= | head -n1 | cut -d '=' -f2`
         wifi_count_2g=`ifconfig $wifi_oldinterface | grep $wifi_oldinterface | wc -l`
-	Disabling_XfinityWiFi $wifi_oldinterface 4
+	Disabling_XfinityWiFi $wifi_oldinterface 
         if [ "$wifi_count_2g" == 1 ]; then
                 ifconfig $wifi_oldinterface down 
         fi 
         wifi_oldinterface=`cat /nvram/hostapd5.conf | grep interface= | head -n1 | cut -d '=' -f2`
         wifi_count_5g=`ifconfig $wifi_oldinterface | grep $wifi_oldinterface | wc -l`
-	Disabling_XfinityWiFi $wifi_oldinterface 5
+	Disabling_XfinityWiFi $wifi_oldinterface 
         if [ "$wifi_count_5g" == 1 ]; then 
-                ifconfig $wifi_oldinterface down
+                ifconfig $wifi_oldinterface down 
         fi 
 echo "0" > /var/GetPub5gssidEnable.txt                                                                                       
 echo "0" > /var/GetPub2gssidEnable.txt

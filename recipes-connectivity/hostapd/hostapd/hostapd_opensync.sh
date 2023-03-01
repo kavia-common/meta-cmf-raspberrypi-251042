@@ -19,9 +19,6 @@ if [ $1 == 2 ]; then
 	fi
 else
 	echo "we need 2 netgear dongle to validate opensync functionality"
-	echo "calling in-built scenario hostapd startup script"
-	sh /usr/hostapd/hostapd_start.sh
-	exit 0
 fi
 
 sleep 10
@@ -122,18 +119,18 @@ hostapd_cli -i global raw ADD bss_config=$PHY_2G:/nvram/hostapd0.conf
 hostapd_cli -i global raw ADD bss_config=$PHY_5G:/nvram/hostapd1.conf
 
 
-#knowning the current status of home AP's
-if [ ! -f "/var/Get5gssidEnable.txt" ]; then
-        echo "1" > /var/Get5gssidEnable.txt
-fi
-if [ ! -f "/var/Get2gssidEnable.txt" ]; then
-        echo "1" > /var/Get2gssidEnable.txt
-fi
-if [ ! -f "/var/Get2gRadioEnable.txt" ]; then
-        echo "1" > /var/Get2gRadioEnable.txt
-fi
-if [ ! -f "/var/Get5gRadioEnable.txt" ]; then
-        echo "1" > /var/Get5gRadioEnable.txt
+#knowning the current status of home AP's                                                                                       
+if [ ! -f "/var/Get5gssidEnable.txt" ]; then                                                                                      
+        echo "1" > /var/Get5gssidEnable.txt                                                                                                   
+fi                                                                                                                                            
+if [ ! -f "/var/Get2gssidEnable.txt" ]; then                                                                                                  
+        echo "1" > /var/Get2gssidEnable.txt                                                                                       
+fi                         
+if [ ! -f "/var/Get2gRadioEnable.txt" ]; then                                                                                                 
+        echo "1" > /var/Get2gRadioEnable.txt                                                                                      
+fi                                                                                                                             
+if [ ! -f "/var/Get5gRadioEnable.txt" ]; then                                                                                                 
+        echo "1" > /var/Get5gRadioEnable.txt                                                                                    
 fi
 
 exit 0
