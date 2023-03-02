@@ -111,7 +111,7 @@ do_install_append_bootbroadband() {
     install -m 0755 ${S}/devicerpi/systemd_units/monitor-upload.service ${D}${systemd_unitdir}/system
 }
 
-SYSTEMD_SERVICE_${PN}_append_rpi = " dropbear.service disable_systemd_restart_param.service ntpd.service swupdate.service hostapd_backup_check.service"
+SYSTEMD_SERVICE_${PN}_append_rpi = " dropbear.service disable_systemd_restart_param.service ntpd.service swupdate.service "
 SYSTEMD_SERVICE_${PN}_append_morty = "  ${@bb.utils.contains("DISTRO_FEATURES", "nodejs", " npm.service", " ", d)}"
 SYSTEMD_SERVICE_${PN}_remove_broadband = "dropbear.service"
 SYSTEMD_SERVICE_${PN}_append_bootbroadband += " boot-time-upload.service monitor-upload.service"
