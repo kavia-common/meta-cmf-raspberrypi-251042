@@ -110,6 +110,7 @@ BBMASK_append_dunfell .= "|meta-rdk-ext/recipes-support/ntp/ntp_4.2.8p11.bbappen
 BBMASK_append_dunfell .= "|meta-rdk-ext/recipes-support/opencv/opencv_3.1.bbappend"
 BBMASK_append_dunfell .= "|meta-rdk-ext/recipes-wpe/libwpe/libwpe_0.2.bbappend"
 BBMASK_append_dunfell .= "|meta-rdk-ext/recipes-wpe/wpewebkit/wpewebkit_2.22.bbappend"
+BBMASK_append_dunfell .= "|meta-rdk/recipes-common/rtremote/"
 BBMASK_append_dunfell .= "|meta-rdk/recipes-core/eglibc/eglibc-locale_%.bbappend"
 BBMASK_append_dunfell .= "|meta-cmf/recipes-bsp/u-boot/u-boot-mkimage_%.%.bbappend"
 BBMASK_append_dunfell .= "|meta-cmf/recipes-connectivity/bluetooth/bluetooth-leappmgr_git.bbappend"
@@ -147,5 +148,7 @@ BBMASK_append_dunfell .= "|meta-cmf-raspberrypi/recipes-core/packagegroups/packa
 BBMASK_append_dunfell .= "|meta-rdk/recipes-core/packagegroups/packagegroup-rdk-gstreamer1.bb"
 BBMASK_append_dunfell .= "|meta-cmf/recipes-connectivity/bluetooth/bluetooth-mgr_git.bbappend"
 BBMASK_append_dunfell .= "|meta-cmf/recipes-extended/asbluetoothrcu/asbluetoothrcu.bbappend"
+BBMASK_append_dunfell .= "|meta-cmf/recipes-extended/smartmon/"
 BBMASK_append_dunfell .= "|meta-cmf/recipes-support/ca-certificates/ca-certificates_20160104.bbappend"
+
 BBMASK_append_morty .= "|meta-cmf-raspberrypi/recipes-bsp/u-boot/"
