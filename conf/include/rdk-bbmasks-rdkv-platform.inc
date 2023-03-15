@@ -22,3 +22,7 @@ BBMASK_append_ipclient .= "|meta-cmf-raspberrypi/meta-rdk-video/recipes-extended
 
 # Upgrade libbsd in dunfel to the default version
 BBMASK_append_dunfell = "|meta-rdk-ext/recipes-support/libbsd/"
+
+# Mask out gstreamer1.0-plugins-bad_1.18.%.bbappend in meta-rdk-ext so that hls can be added back.
+# This is due to the remove directive in gstreamer1.0-plugins-bad_1.18.%.bbappend is always applied and has to be masked.
+BBMASK .= "|meta-rdk-ext/recipes-multimedia/gstreamer/gstreamer1.0_1.18/gstreamer1.0-plugins-bad_1.18.%.bbappend"
