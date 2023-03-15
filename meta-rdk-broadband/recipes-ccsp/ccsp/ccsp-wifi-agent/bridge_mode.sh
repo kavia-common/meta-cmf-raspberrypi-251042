@@ -72,6 +72,13 @@ else
 fi           
 
 ##Added workaround fix for LAN connection issue
+
+ETH_INTERFACE=`ifconfig eth0 | grep eth0 | wc -l`
+if [ $ETH_INTERFACE == 1 ] ; then
+      ifconfig eth0 down
+      ip link set dev eth0 name eth1
+fi
+
 ETH_INTERFACE=`ifconfig eth1 | grep eth1 | wc -l`                               
 if [ $ETH_INTERFACE == 1 ] ; then
       ifconfig eth1 up
