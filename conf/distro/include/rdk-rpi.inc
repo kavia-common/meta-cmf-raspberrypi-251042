@@ -115,6 +115,6 @@ DISTRO_FEATURES_append = " core-net-lib"
 DISTRO_FEATURES_append = " dac"
 
 # REFPLTB-1775: Sky team's fix for erouter0 IP issue
-DISTRO_FEATURES_append_dunfell = " RbusBuildFlagEnable"
+DISTRO_FEATURES_append = " RbusBuildFlagEnable"
 
 SESSIONMGR_WS_RPC_ENABLE = "1"
