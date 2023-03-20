@@ -1,10 +1,9 @@
 RDEPENDS_packagegroup-rdk-oss-camera_append = "	\
                         v4l-utils \
-                        packagegroup-rdk-gstreamer1 \
                         rms \
                         kvs \
                         cvr \
-			thumbnail \
+                        thumbnail \
                         mongoose \
                         sysint \
                         netkit-telnet \
