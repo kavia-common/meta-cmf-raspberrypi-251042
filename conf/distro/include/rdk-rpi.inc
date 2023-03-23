@@ -57,7 +57,9 @@ DISTRO_FEATURES_append = " wpe-2.28"
 WEBBACKENDS := "${@bb.utils.contains('DISTRO_FEATURES', 'wpe-2.28', 'webkitbrowser-plugin', 'rdkbrowser2', d)}"
 
 GST_VERSION_morty = "1.10.4"
-GST_VERSION_dunfell = "1.16.%"
+
+#Upgrade Gstreamer to 1.18
+DISTRO_FEATURES_append = " gstreamer1_18"
 
 PREFERRED_VERSION_gstreamer1.0-libav_dunfell = "1.14.1"
 
