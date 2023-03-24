@@ -42,6 +42,7 @@ do_install_append() {
     install -d ${D}/fss/gw/usr/sbin
     install -d ${D}/fss/gw/etc/utopia/service.d
     install -d ${D}/var/spool/cron/crontabs
+    install -d -m 0777 ${D}/minidumps
 
     install -d ${D}${sbindir}/
     install -d ${D}${sysconfdir}/utopia/service.d
@@ -181,6 +182,7 @@ FILES_${PN} += " \
     /var/spool/cron/crontabs \
     /fss/gw/etc/utopia/* \
     /etc/utopia/system_defaults \
+    /minidumps/ \
 "
 
 # 0001-fix-lan-handler-for-rpi.patch contains bash specific syntax which doesn't run with busybox sh
