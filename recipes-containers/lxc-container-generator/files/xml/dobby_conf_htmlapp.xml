@@ -51,8 +51,8 @@
 		</Environment>
 		<SeccompProfile>defaultSeccompProfile</SeccompProfile>
 		<CGroupSettings>
-			<!--300MB-->
-			<MemoryLimit>314572800</MemoryLimit>
+			<!--400MB-->
+			<MemoryLimit>414572800</MemoryLimit>
 			<!--200M-->
 			<GpuMemoryLimit>209715200</GpuMemoryLimit>
 			<DeviceCgroup>
