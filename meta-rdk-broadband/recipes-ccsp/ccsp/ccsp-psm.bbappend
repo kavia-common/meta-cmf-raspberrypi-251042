@@ -2,8 +2,8 @@ require ccsp_common_rpi.inc
 
 FILESEXTRAPATHS_prepend := "${THISDIR}/${PN}:"
 
-SRC_URI += "file://bbhm_def_cfg_rpi.xml"
-SRC_URI_lxcbrc += "file://bbhm_def_cfg_lxc.xml"
+SRC_URI_append = " file://bbhm_def_cfg_rpi.xml"
+SRC_URI_lxcbrc += " file://bbhm_def_cfg_lxc.xml"
 
 do_install_append() {
     # Config files and scripts
