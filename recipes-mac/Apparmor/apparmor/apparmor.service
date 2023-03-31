@@ -8,7 +8,7 @@ DefaultDependencies=no
 Documentation=man:apparmor(7)
 Documentation=http://wiki.apparmor.net/
 
-ConditionPathExists=!/etc/apparomor.d
+ConditionPathExists=/etc/apparmor.d
 
 [Service]
 Type=oneshot
