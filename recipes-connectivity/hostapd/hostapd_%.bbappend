@@ -48,8 +48,6 @@ do_install_append() {
     install -m 755 ${WORKDIR}/hostapd_init.sh ${D}${prefix}/hostapd/
     install -m 755 ${WORKDIR}/hostapd_opensync.sh ${D}${prefix}/hostapd/
     install -m 755 ${WORKDIR}/backup_checkup_hostapd.sh  ${D}${prefix}/hostapd/
-    touch ${D}${sysconfdir}/hostapd/hostapd0.psk
-    touch ${D}${sysconfdir}/hostapd/hostapd1.psk
 }
 
 do_install_append_aarch64() {
@@ -74,7 +72,7 @@ do_install_extender() {
     install -m 644 ${WORKDIR}/extender_hostapd3.conf ${D}/usr/ccsp/wifi/
     install -m 644 ${WORKDIR}/disable_pi_wifi.conf ${D}${sysconfdir}/modprobe.d/
     install -m 644 ${WORKDIR}/hostapd.service ${D}${systemd_unitdir}/system/
-    install -m 755 ${WORKDIR}/extender_hostapd_start.sh ${D}${prefix}/hostapd/hostapd_start.sh
+    install -m 755 ${WORKDIR}/extender_hostapd_start.sh ${D}${prefix}/hostapd/hostapd_init.sh
     exit 0
 }
 

@@ -390,6 +390,10 @@ else
 	echo " No wireless Interfaces"
 fi
 
+#create empty psk files
+touch /tmp/hostapd0.psk
+touch /tmp/hostapd1.psk
+
 #To start hostapd in global mode                                                                                      
 /usr/sbin/hostapd -g /var/run/hostapd/global -B -P /var/run/hostapd-global.pid                                        
      
