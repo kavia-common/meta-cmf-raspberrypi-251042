@@ -41,7 +41,7 @@ DISTRO_FEATURES_append = " external-cas"
 DISTRO_FEATURES_append = " apparmor"
 
 # Containerization support
-DISTRO_FEATURES_append = " DOBBY_CONTAINERS build_rfc_enabled"
+DISTRO_FEATURES_append = " build_rfc_enabled"
 
 # Turn ON and OFF the hardening feature.
 DISTRO_FEATURES_NATIVE_append=" harden_dobby"
@@ -114,7 +114,7 @@ DISTRO_FEATURES_append_extender = " rdkb_extender"
 DISTRO_FEATURES_append = " core-net-lib"
 
 # DKBDEV-1455 : Support Broadband DAC
-DISTRO_FEATURES_append = " dac"
+DISTRO_FEATURES_append_broadband = " dac"
 
 # REFPLTB-1775: Sky team's fix for erouter0 IP issue
 DISTRO_FEATURES_append = " RbusBuildFlagEnable"
