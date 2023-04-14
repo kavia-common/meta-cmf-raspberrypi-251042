@@ -120,3 +120,7 @@ DISTRO_FEATURES_append = " dac"
 DISTRO_FEATURES_append = " RbusBuildFlagEnable"
 
 SESSIONMGR_WS_RPC_ENABLE = "1"
+
+#Enable voice stack
+DISTRO_FEATURES_append = " enable-rdkv-bt-voice"
+DISTRO_FEATURES_append = " t4hworkaround"
