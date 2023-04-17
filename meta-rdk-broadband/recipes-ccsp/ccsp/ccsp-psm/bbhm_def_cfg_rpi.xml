@@ -1179,4 +1179,13 @@
   <Record name="eRT.com.cisco.spvtg.ccsp.tr181pa.Device.WiFi.AccessPoint.15.vAPStatsEnable" type="astr">false</Record>
   <Record name="eRT.com.cisco.spvtg.ccsp.tr181pa.Device.WiFi.AccessPoint.16.vAPStatsEnable" type="astr">false</Record>
    <Record name="dmsb.device.deviceinfo.X_RDKCENTRAL-COM_WHIX.RxRetryList" type="astr">1,2,5,6,9,10</Record>
+
+  <Record name="eRT.com.cisco.spvtg.ccsp.Device.WiFi.InstWifiClientEnabled" type="astr">0</Record>
+  <Record name="eRT.com.cisco.spvtg.ccsp.Device.WiFi.InstWifiClientReportingPeriod" type="astr">0</Record>
+  <Record name="eRT.com.cisco.spvtg.ccsp.Device.WiFi.InstWifiClientMacAddress" type="astr">000000000000</Record>
+  <Record name="eRT.com.cisco.spvtg.ccsp.Device.WiFi.InstWifiClientDefReportingPeriod" type="astr">0</Record>
+  <Record name="eRT.com.cisco.spvtg.ccsp.Device.WiFi.WiFiActiveMsmtEnabled" type="astr">false</Record>
+  <Record name="eRT.com.cisco.spvtg.ccsp.Device.WiFi.WiFiActiveMsmtPktSize" type="astr">1470</Record>
+  <Record name="eRT.com.cisco.spvtg.ccsp.Device.WiFi.WiFiActiveMsmtNumberOfSample" type="astr">5</Record>
+  <Record name="eRT.com.cisco.spvtg.ccsp.Device.WiFi.WiFiActiveMsmtSampleDuration" type="astr">400</Record>
 </Provision>
