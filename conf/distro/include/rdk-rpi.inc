@@ -15,6 +15,9 @@ VIRTUAL-RUNTIME_dtcpmgr = ""
 
 DISTRO_FEATURES_append = " streamfs"
 
+DISTRO_FEATURES_append = " cobalt-plugin"
+DISTRO_FEATURES_remove_aarch64 = " cobalt-plugin"
+
 DISTRO_FEATURES_append = " parodus"
 DISTRO_FEATURES_append = " ledmgr"
 DISTRO_FEATURES_append = " build_rne"
