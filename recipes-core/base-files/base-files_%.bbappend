@@ -30,8 +30,7 @@ EOF
 export LD_PRELOAD=/usr/lib/libopenmaxil.so:/usr/lib/libwayland-client.so.0
 EOF
     fi
-#rmfapp video is playing only in /tmp for dunfell builds whereas rmfapp video is playing for both
-#/tmp and /run directories for morty builds. Hence keeping tmp/ as common for both builds.
+
         cat >> ${D}${sysconfdir}/profile <<EOF
 export XDG_RUNTIME_DIR=/tmp
 export WAYLAND_DISPLAY=wayland-0

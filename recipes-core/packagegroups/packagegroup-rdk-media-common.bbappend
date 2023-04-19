@@ -2,25 +2,8 @@ RDEPENDS_packagegroup-rdk-media-common_remove_rpi = "\
     mfr-data \
 "
 
-RDEPENDS_packagegroup-rdk-media-common_remove_rpi_daisy = "\
-        ${@bb.utils.contains("DISTRO_FEATURES", "gstreamer1", "gstreamer1.0-plugins-ugly", "gst-plugins-ugly", d)} \
-"
-
-RPI_WIFI_DEPENDENCY_KROGOTH = "\
-   wireless-tools \
-   linux-firmware-brcm43430 \
-   wifi-hal-headers-dev \
-"
-
-RPI_WIFI_DEPENDENCY_MORTY = "\
-   wireless-tools \
-   linux-firmware-bcm43430 \
-   wifi-hal-headers-dev \
-"
-
 RDEPENDS_packagegroup-rdk-media-common_append_rpi = "\
     ${@bb.utils.contains("DISTRO_FEATURES", "gstreamer1", "gstreamer1.0-libav", "gst-libav", d)} \
-    ${@bb.utils.contains("DISTRO_FEATURES", "gstreamer1", "gstreamer1.0-plugins-ugly", "gst-plugins-ugly", d)} \
     ${@bb.utils.contains("DISTRO_FEATURES", "rdkshell", " rdkshell wpeframework-ui thunder-services", "", d)} \
     ${@bb.utils.contains("DISTRO_FEATURES", "bluez5", "bluez5-bluetoothd","",d)} \
     westeros-sink \
@@ -63,12 +46,4 @@ RDEPENDS_packagegroup-rdk-media-common_remove_ipclient = " \
 
 RDEPENDS_packagegroup-rdk-media-common_append_rpi_hybrid = "\
     gstqamtunersrc \
-"
-
-RDEPENDS_packagegroup-rdk-media-common_append_krogoth = "\
-   ${@bb.utils.contains("DISTRO_FEATURES", "wifi", "${RPI_WIFI_DEPENDENCY_KROGOTH}", " ", d)} \
-"
-
-RDEPENDS_packagegroup-rdk-media-common_append_morty = "\
-   ${@bb.utils.contains("DISTRO_FEATURES", "wifi", "${RPI_WIFI_DEPENDENCY_MORTY}", " ", d)} \
 "

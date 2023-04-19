@@ -9,8 +9,6 @@ SRCREV = "${AUTOREV}"
 
 PV = "${RDK_RELEASE}+git${SRCPV}"
 
-PV_daisy = "r0"
-
 SRC_URI = "${CMF_GIT_ROOT}/rdk/devices/raspberrypi/devicesettings;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH}"
 
 S = "${WORKDIR}/git"

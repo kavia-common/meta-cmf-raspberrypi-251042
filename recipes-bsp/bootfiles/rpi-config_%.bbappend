@@ -18,8 +18,6 @@ CORE_FREQ = "500"
 SDRAM_FREQ = "500"
 OVER_VOLTAGE = "6"
 
-BOOTFILES_DIR_NAME_morty = "bcm2835-bootfiles"
-
 do_deploy_append_raspberrypi4() {
 # Fix to enable both the HDMI ports in case of raspberry pi 4
 # Force both hdmi mode to 720p@60Hz

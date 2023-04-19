@@ -5,7 +5,7 @@ SRCREV_sysintdevicerpi = "${AUTOREV}"
 SRCREV_FORMAT = "sysintgeneric_sysintdevicerpi"
 
 
-do_install_append_rpi() {
+do_install_append() {
     install -d ${D}${systemd_unitdir}/system
     install -m 0755 ${S}/device/lib/rdk/* ${D}${base_libdir}/rdk
     install -m 0755 ${S}/rfc.service ${D}${base_libdir}/rdk
@@ -97,14 +97,6 @@ do_install_append_rpi() {
     install -m 0755 ${S}/devicerpi/lib/rdk/run_rm_key.sh   ${D}${base_libdir}/rdk 	
 }
 
-do_install_append_morty() {
-    #Speed test support
-    if ${@bb.utils.contains('DISTRO_FEATURES','nodejs','true','false',d)}; then
-	 install -m 0755 ${S}/devicerpi/lib/rdk/npm.sh ${D}${base_libdir}/rdk
-   	 install -m 0755 ${S}/devicerpi/systemd_units/npm.service ${D}${systemd_unitdir}/system
-    fi
-}
-
 do_install_append_broadband-dev() {
 install -m 0755 ${S}/devicerpi/lib/rdk/build_component_script.sh ${D}${base_libdir}/rdk
 }
@@ -117,10 +109,9 @@ do_install_append_bootbroadband() {
     install -m 0755 ${S}/devicerpi/systemd_units/monitor-upload.service ${D}${systemd_unitdir}/system
 }
 
-SYSTEMD_SERVICE_${PN}_append_rpi = " dropbear.service disable_systemd_restart_param.service ntpd.service swupdate.service "
-SYSTEMD_SERVICE_${PN}_append_morty = "  ${@bb.utils.contains("DISTRO_FEATURES", "nodejs", " npm.service", " ", d)}"
+SYSTEMD_SERVICE_${PN}_append = " dropbear.service disable_systemd_restart_param.service ntpd.service swupdate.service "
 SYSTEMD_SERVICE_${PN}_remove_broadband = "dropbear.service"
 SYSTEMD_SERVICE_${PN}_append_bootbroadband += " boot-time-upload.service monitor-upload.service"
 
-FILES_${PN}_append_rpi = " ${systemd_unitdir}/system/* /fss/gw/rdklogger/* /usr/ccsp/tad/*"
+FILES_${PN}_append = " ${systemd_unitdir}/system/* /fss/gw/rdklogger/* /usr/ccsp/tad/*"
 FILES_${PN}_append_bootbroadband = " ${systemd_unitdir}/system/*"

@@ -31,10 +31,6 @@ CFLAGS_append = " -fPIC "
 CXXFLAGS_append = " -fPIC "
 
 THISDIR := "${@os.path.dirname(d.getVar('FILE', True))}"
-do_configure_prepend_daisy () {
-cp ${THISDIR}/${PN}/wizardkit.service ${WORKDIR}/
-}
-
 
 do_install(){
     # install cgi scripts

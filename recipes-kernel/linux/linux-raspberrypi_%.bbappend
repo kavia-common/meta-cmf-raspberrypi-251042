@@ -14,53 +14,12 @@ SRC_URI_append_extender = " \
 
 SRC_URI_remove_dunfell = " file://0001-add-support-for-http-host-headers-cookie-url-netfilt.patch "
 
-do_configure_append_morty() {
-   # meta-raspberrypi layer does not employ the YOCTO method of modifying the kernel configuration
-   # through config fragments, so modify the existing .config to set options.
-   sed -i "/CONFIG_SCHEDSTATS/c CONFIG_SCHEDSTATS=y" '${B}/.config'
-   oe_runmake oldconfig
-}
-
-do_configure_append_pyro() {
-   # meta-raspberrypi layer does not employ the YOCTO method of modifying the kernel configuration
-   # through config fragments, so modify the existing .config to set options.
-   sed -i "/CONFIG_SCHEDSTATS/c CONFIG_SCHEDSTATS=y" '${B}/.config'
-   oe_runmake oldconfig
-}
-
-do_configure_append_rocko() {
-   # meta-raspberrypi layer does not employ the YOCTO method of modifying the kernel configuration
-   # through config fragments, so modify the existing .config to set options.
-   sed -i "/CONFIG_SCHEDSTATS/c CONFIG_SCHEDSTATS=y" '${B}/.config'
-   oe_runmake oldconfig
-}
-
 do_install_append() {
     install -d ${D}${includedir}
     install -m 0644 ${B}/include/generated/autoconf.h ${D}${includedir}/autoconf.h
 }
 
-sysroot_stage_all_append_krogoth () {
-    install -d ${SYSROOT_DESTDIR}${includedir}
-    install -m 0644 ${D}${includedir}/autoconf.h ${SYSROOT_DESTDIR}${includedir}/autoconf.h
-}
-
-sysroot_stage_all_append_morty () {
-    install -d ${SYSROOT_DESTDIR}${includedir}
-    install -m 0644 ${D}${includedir}/autoconf.h ${SYSROOT_DESTDIR}${includedir}/autoconf.h
-}
-
 sysroot_stage_all_append_dunfell () {
-    install -d ${SYSROOT_DESTDIR}${includedir}
-    install -m 0644 ${D}${includedir}/autoconf.h ${SYSROOT_DESTDIR}${includedir}/autoconf.h
-}
-
-sysroot_stage_all_append_pyro () {
-    install -d ${SYSROOT_DESTDIR}${includedir}
-    install -m 0644 ${D}${includedir}/autoconf.h ${SYSROOT_DESTDIR}${includedir}/autoconf.h
-}
-
-sysroot_stage_all_append_rocko () {
     install -d ${SYSROOT_DESTDIR}${includedir}
     install -m 0644 ${D}${includedir}/autoconf.h ${SYSROOT_DESTDIR}${includedir}/autoconf.h
 }

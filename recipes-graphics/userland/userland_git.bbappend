@@ -3,12 +3,6 @@ SRC_URI += "git://github.com/${SRCFORK}/userland.git;protocol=https;branch=${SRC
 
 DEPENDS += "freetype"
 
-FILESEXTRAPATHS_prepend := "${THISDIR}/${PN}:"
-SRC_URI_append_morty = "\
-    file://0013-Implement-triple-buffering-for-wayland.patch \
-    file://0016-Allow-multiple-wayland-compositor-state-data-per-pro.patch \
-"
-
 CFLAGS_append = "\
     -I${PKG_CONFIG_SYSROOT_DIR}/usr/include/freetype2 \
     -I${PKG_CONFIG_SYSROOT_DIR}/usr/include/ \

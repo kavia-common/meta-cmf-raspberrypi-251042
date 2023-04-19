@@ -16,15 +16,9 @@ RDEPS_EXTRA += " \
     tts \
 "
 
-RDEPS_EXTRA_append_rpi = " \
+RDEPS_EXTRA_append = " \
     ${@bb.utils.contains('MACHINE_FEATURES', 'vc4graphics', 'gstreamer1.0-plugins-good-video4linux2 ', '', d)} \
     ${@bb.utils.contains('MACHINE_FEATURES', 'vc4graphics', '', 'gstreamer1.0-omx', d)} \
-"
-
-RDEPS_EXTRA_append_morty = " \
-    ${@bb.utils.contains('LICENSE_FLAGS_WHITELIST', 'commercial', 'gstreamer1.0-plugins-bad-faad', '', d)} \
-    gstreamer1.0-plugins-bad-opengl \
-    gstreamer1.0-plugins-ugly-mpg123 \
 "
 
 RDEPS_EXTRA_append_dunfell = " \
@@ -38,5 +32,3 @@ RDEPS_EXTRA_remove_dunfell = " \
     shared-mime-info \
     gstreamer1.0-plugins-bad-dataurisrc \
 "
-
-RDEPS_EXTRA_remove_daisy = "gstreamer1.0-plugins-ugly-mpg123"

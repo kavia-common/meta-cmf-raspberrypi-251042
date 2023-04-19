@@ -1,9 +1,3 @@
-PACKAGECONFIG_remove_krogoth = "systemd"
-
-do_install_append_class-target_krogoth () {
-    sed -i 's/ --address=systemd://' ${D}${systemd_system_unitdir}/dbus.service
-}
-
 do_install_append_lxcbrc () {
 
 	sed -i '/user>messagebus/c\<user>dbus</user>'  ${D}/usr/share/dbus-1/system.conf

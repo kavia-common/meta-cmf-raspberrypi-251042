@@ -59,21 +59,10 @@ IMAGE_FEATURES_remove = "read-only-rootfs"
 DISTRO_FEATURES_append = " wpe-2.28"
 WEBBACKENDS := "${@bb.utils.contains('DISTRO_FEATURES', 'wpe-2.28', 'webkitbrowser-plugin', 'rdkbrowser2', d)}"
 
-GST_VERSION_morty = "1.10.4"
-
 #Upgrade Gstreamer to 1.18
 DISTRO_FEATURES_append = " gstreamer1_18"
 
 PREFERRED_VERSION_gstreamer1.0-libav_dunfell = "1.14.1"
-
-PREFERRED_VERSION_xfsprogs_krogoth = "3.2.3"
-
-PREFERRED_VERSION_libwebp_morty = "0.5.1"
-
-PREFERRED_VERSION_linux-raspberrypi_morty = "4.14.%"
-
-PREFERRED_VERSION_wayland_morty = "1.11%"
-PREFERRED_VERSION_wayland-native_morty = "1.11%"
 
 ### others
 ENABLE_UART = "1"

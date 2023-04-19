@@ -73,13 +73,6 @@ do_install_append () {
 	sed -i "/<\/\div> <!-- end .module -->/i \ \n \t \t<div id=\"\div7\" class=\"form-row\"> \ \n \t \t \t<span class=\"readonlyLabel\"><a href=\"\#\" class=\"\btn\" id=\"\btn7\" onClick=\"\javascript:popUp(\'upload_user_settings1.php\')\" title=\"\Restore User settings\" style=\"text-transform : none;\">RESTORE USER SETTINGS<\/a><\/\span> \ \n \t \t \t<span class=\"value\">Press \"Restore User Settings\" to restore saved user <span style=\"padding-left:231px\">settings. All your current settings will be lost. <\/\span><\/\span> \ \n \t \t<\/\div>" ${D}/usr/www/restore_reboot.php
 
 }
-do_install_append_morty () {
-    #Locate svg file to load
-    echo  "<?php \n\$files = glob('/run/log/bootchart-[0-9]*?-[0-9]*?.svg');\necho file_get_contents(\$files[0]);\n?>" > ${D}/usr/www/bootchart.php
-
-    #Include bootchart.php in nav.php
-   sed -i "/password_change.php/a echo '<li class="nav-bootchart"><a role="menuitem"  href="bootchart.php">Bootchart</a></li>';" ${D}/usr/www/includes/nav.php
-}
 
 SYSTEMD_SERVICE_${PN} += "CcspWebUI.service"
 FILES_${PN} += "${sysconfdir}/php.ini ${systemd_unitdir}/system/CcspWebUI.service"
