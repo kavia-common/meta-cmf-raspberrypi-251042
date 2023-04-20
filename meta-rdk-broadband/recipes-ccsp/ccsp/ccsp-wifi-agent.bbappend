@@ -17,6 +17,7 @@ SRC_URI_append = " \
     file://checkwifi.sh \
     file://radio_param_def.cfg \
     file://bridge_mode.sh \
+    file://handle_mesh-rename-opensync.patch;apply=no \
 "
 
 SRC_URI +="${@bb.utils.contains('DISTRO_FEATURES', 'webconfig_bin', 'file://argument_type_error.patch;apply=no', '', d)}"
@@ -24,6 +25,8 @@ do_rpi_patches () {
     cd ${S}
     if [ ! -e rpi_patch_applied ]; then
        patch -p1 < ${WORKDIR}/argument_type_error.patch || echo "ERROR or Patch already applied"
+       bbnote "Patching handle_mesh-rename-opensync.patch" 
+       patch  -p1 < ${WORKDIR}/handle_mesh-rename-opensync.patch ${S}/scripts/handle_mesh
        touch rpi_patch_applied
     fi
 }
