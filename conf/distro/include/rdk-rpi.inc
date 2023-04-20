@@ -1,5 +1,16 @@
 IMAGE_GEN_DEBUGFS = "0"
 
+# For 5.10 linux kernel
+PREFERRED_VERSION_linux-raspberrypi_hybrid_dunfell = "5.10.%"
+PREFERRED_VERSION_linux-libc-headers_hybrid_dunfell = "5.10.%"
+
+PREFERRED_VERSION_linux-raspberrypi_client_dunfell = "5.10.%"
+PREFERRED_VERSION_linux-libc-headers_client_dunfell = "5.10.%"
+
+PREFERRED_VERSION_linux-raspberrypi_ipclient_dunfell = "5.10.%"
+PREFERRED_VERSION_linux-libc-headers_ipclient_dunfell = "5.10.%"
+
+
 ### preferred providers
 PREFERRED_PROVIDER_libevent = "libevent"
 
