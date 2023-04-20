@@ -10,9 +10,8 @@ IMAGE_INSTALL_append = " ${SYSTEMD_TOOLS}"
 #REFPLTB-349 Needed for Firmware upgrade - to create file system of dual partition
 IMAGE_INSTALL_append = " e2fsprogs breakpad-staticdev"
 
-#Opensync Integration in RPI4 32bit
-IMAGE_INSTALL_append_raspberrypi4 = " mt76 opensync openvswitch"
-IMAGE_INSTALL_remove_aarch64 = " mt76 opensync openvswitch"
+#Opensync Integration 
+IMAGE_INSTALL_append =" ${@bb.utils.contains('DISTRO_FEATURES', 'Opensync', ' mt76 opensync openvswitch', '', d)}"
 
 #Beegol agent Support
 IMAGE_INSTALL_append =" ${@bb.utils.contains('DISTRO_FEATURES', 'beegol_agent', ' ba', '', d)}"
