@@ -72,6 +72,13 @@ WEBBACKENDS := "${@bb.utils.contains('DISTRO_FEATURES', 'wpe-2.28', 'webkitbrows
 
 #Upgrade Gstreamer to 1.18
 DISTRO_FEATURES_append = " gstreamer1_18"
+GST_VERSIONS = "${@bb.utils.contains('DISTRO_FEATURES', 'gstreamer1_18', '1.18.5', '1.16.3', d)}"
+PREFERRED_VERSION_gstreamer1.0 = "${GST_VERSIONS}"
+PREFERRED_VERSION_gstreamer1.0-libav = "${GST_VERSIONS}"
+PREFERRED_VERSION_gstreamer1.0-plugins-bad = "${GST_VERSIONS}"
+PREFERRED_VERSION_gstreamer1.0-plugins-base = "${GST_VERSIONS}"
+PREFERRED_VERSION_gstreamer1.0-plugins-good = "${GST_VERSIONS}"
+PREFERRED_VERSION_gstreamer1.0-plugins-ugly = "${GST_VERSIONS}"
 
 PREFERRED_VERSION_gstreamer1.0-libav_dunfell = "1.14.1"
 
