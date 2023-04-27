@@ -14,6 +14,7 @@ RDEPENDS_packagegroup-rdk-oss-broadband_append = " \
     rtl88x2bu \
     ethtool \
     ntpstat \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'dac', 'speedtest-cli', '', d)} \
 "
 
 RDEPENDS_packagegroup-rdk-oss-broadband_remove_aarch64 = "alljoyn"
