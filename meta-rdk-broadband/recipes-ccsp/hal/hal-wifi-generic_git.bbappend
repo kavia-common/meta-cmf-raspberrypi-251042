@@ -5,6 +5,7 @@ SRC_URI_append = " \
 SRCREV_wifihal-raspberrypi = "${AUTOREV}"
 
 DEPENDS +=" libev wpa-supplicant"
+DEPENDS_append = "${@bb.utils.contains('DISTRO_FEATURES', 'OneWifi', ' rdk-wifi-hal', '', d)}"
 
 do_configure_prepend(){
     rm ${S}/wifi_hal.c
