@@ -132,6 +132,9 @@ DISTRO_FEATURES_append = " RbusBuildFlagEnable"
 #MeshAgent support for broadband
 DISTRO_FEATURES_append_broadband = " meshwifi"
 
+#rdk-wifi-libhostap support for broadband
+DISTRO_FEATURES_append_broadband = " HOSTAPD_2_10"
+
 SESSIONMGR_WS_RPC_ENABLE = "1"
 
 #Enable voice stack
