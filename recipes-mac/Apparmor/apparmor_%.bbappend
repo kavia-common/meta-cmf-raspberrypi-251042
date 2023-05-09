@@ -1,34 +1,21 @@
 FILESEXTRAPATHS_prepend := "${THISDIR}/${PN}:"
 SRC_URI_append = " \
-         file://apparmor_parse.sh \
          file://profiles/ \
          file://binaryprofiles/ \
-         file://default \
+         file://apparmor_platform_profile \
          "
-#PACKAGE_BEFORE_PN += "${PN}-optimized"
-
 do_install_append () {
-    # Our startup/init script
-    install -d ${D}${sysconfdir}/apparmor/caps
+    # profile folder creation
     install -d ${D}${sysconfdir}/apparmor.d/binaryprofiles
-    install -m 0555 ${WORKDIR}/apparmor_parse.sh ${D}${sysconfdir}/apparmor/
     if [ ! -d ${D}/etc/apparmor.d/ ]; then
            mkdir ${D}/etc/apparmor.d/
     fi
-    #installing apparmor profiles
+    #installing apparmor platform specific profiles for processes
     if [ ! -z "$(ls -A ${WORKDIR}/profiles)" ]; then
 	   install -m 0555 ${WORKDIR}/profiles/* ${D}${sysconfdir}/apparmor.d/
     fi
     if [ ! -z "$(ls -A ${WORKDIR}/binaryprofiles)" ]; then
 	   install -m 0555 ${WORKDIR}/binaryprofiles/* ${D}${sysconfdir}/apparmor.d/binaryprofiles/
     fi
-    install -m 0555 ${WORKDIR}/default ${D}${sysconfdir}/apparmor/caps/
+    cat ${WORKDIR}/apparmor_platform_profile >> ${D}${sysconfdir}/apparmor/apparmor_defaults
 }
-FILES_${PN}-optimized = "${sysconfdir}/apparmor/parser.conf \
-                         ${sysconfdir}/apparmor/subdomain.conf \
-                         ${sysconfdir}/init.d/apparmor \
-                         ${base_libdir}/apparmor/functions \
-                         ${base_libdir}/apparmor/rc.apparmor.functions \
-                         ${bindir}/aa-enabled \
-                         ${bindir}/aa-exec"
-
