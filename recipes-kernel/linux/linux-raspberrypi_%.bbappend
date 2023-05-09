@@ -12,14 +12,14 @@ SRC_URI_append_extender = " \
                             file://regdb.patch \
 "
 
-SRC_URI_remove_dunfell = " file://0001-add-support-for-http-host-headers-cookie-url-netfilt.patch "
+SRC_URI_remove = " file://0001-add-support-for-http-host-headers-cookie-url-netfilt.patch "
 
 do_install_append() {
     install -d ${D}${includedir}
     install -m 0644 ${B}/include/generated/autoconf.h ${D}${includedir}/autoconf.h
 }
 
-sysroot_stage_all_append_dunfell () {
+sysroot_stage_all_append () {
     install -d ${SYSROOT_DESTDIR}${includedir}
     install -m 0644 ${D}${includedir}/autoconf.h ${SYSROOT_DESTDIR}${includedir}/autoconf.h
 }
@@ -28,19 +28,19 @@ do_deploy_append_refApp () {
     sed -i '1 s|$|vt.global_cursor_default=0|' ${DEPLOYDIR}/bcm2835-bootfiles/cmdline.txt
 }
 
-do_deploy_append_hybrid_dunfell () {
-    do_deploy_dunfell_config 
+do_deploy_append_hybrid () {
+    do_deploy_config
 }
 
-do_deploy_append_client_dunfell () {
-    do_deploy_dunfell_config 
+do_deploy_append_client () {
+    do_deploy_config
 }
 
-do_deploy_append_ipclient_dunfell () {
-    do_deploy_dunfell_config 
+do_deploy_append_ipclient () {
+    do_deploy_config
 }
 
-do_deploy_dunfell_config () {
+do_deploy_config () {
     if [ "${@bb.utils.contains("DISTRO_FEATURES", "apparmor", "yes", "no", d)}" = "yes" ]; then
         if [ -f "${DEPLOYDIR}/bootfiles/cmdline.txt" ]; then
             sed -i 's/[[:space:]]*$//g' ${DEPLOYDIR}/bootfiles/cmdline.txt
