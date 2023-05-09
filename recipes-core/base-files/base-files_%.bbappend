@@ -13,7 +13,7 @@ do_install_append_raspberrypi4 () {
 
 #rmfapp faces network error when httpsrc is used on hnsource
 #setting the environment to choose souphttpsrc instead of httpsrc in hnsource
-do_install_append_dunfell() {
+do_install_append() {
         cat >> ${D}${sysconfdir}/profile <<EOF
 export RMF_USE_SOUPHTTPSRC=TRUE
 EOF

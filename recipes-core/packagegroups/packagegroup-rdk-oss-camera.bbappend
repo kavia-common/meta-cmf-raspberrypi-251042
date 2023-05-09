@@ -9,6 +9,13 @@ RDEPENDS_packagegroup-rdk-oss-camera_append = "	\
                         netkit-telnet \
                         parodus \
                         wpa-supplicant \
+                        libcamera \
+                        libcamera-gst \
+                        pipewire \
+                        pwstream \
+                        webrtc \
+			media-session \
+			wireplumber \
 "
 
 RDEPENDS_packagegroup-rdk-oss-camera_append = "${@oe.utils.conditional("ENABLE_PIPEWIRE", "1", "", "mediastreamer", d)}"
@@ -20,15 +27,4 @@ RDEPENDS_packagegroup-rdk-oss-camera_remove = "dhcp-client"
 RDEPENDS_packagegroup-rdk-oss-camera_remove = "dhcp-server"
 RDEPENDS_packagegroup-rdk-oss-camera_remove = "dhcp-server-config"
 RDEPENDS_packagegroup-rdk-oss-camera_remove = "nodejs"
-
-RDEPENDS_packagegroup-rdk-oss-camera_remove_dunfell = "wireless-tools"
-
-RDEPENDS_packagegroup-rdk-oss-camera_append_dunfell = " \
-                        libcamera \
-                        libcamera-gst \
-                        pipewire \
-                        pwstream \
-                        webrtc \
-			media-session \
-			wireplumber \
-"
+RDEPENDS_packagegroup-rdk-oss-camera_remove = "wireless-tools"

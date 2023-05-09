@@ -3,6 +3,7 @@ require recipes-core/images/add-non-root-user-group.inc
 require add-container-user-group.inc
 
 IMAGE_INSTALL_append = " \
+   bluealsa  \
    hdhomerun \
    rdkapps \
    parodus \
@@ -12,10 +13,6 @@ IMAGE_INSTALL_append = " \
    alsa-lib \
    tvsettings \
    tzdata \
-"
-
-IMAGE_INSTALL_append_dunfell = " \
-   bluealsa  \
 "
 
 IMAGE_INSTALL_remove = " \

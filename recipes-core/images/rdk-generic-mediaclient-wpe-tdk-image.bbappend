@@ -5,6 +5,7 @@ require add-container-user-group.inc
 IMAGE_FEATURES += "tdk"
 
 IMAGE_INSTALL_append = " \
+   bluealsa  \
    packagegroup-tdk \
    hdhomerun \
    rdkapps \
@@ -15,10 +16,6 @@ IMAGE_INSTALL_append = " \
    alsa-lib \
    tvsettings \
    tzdata \
-"
-
-IMAGE_INSTALL_append_dunfell = " \
-   bluealsa  \
 "
 
 IMAGE_INSTALL_remove = " \
