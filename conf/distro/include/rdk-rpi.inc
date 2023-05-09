@@ -91,6 +91,9 @@ DISTRO_FEATURES_append = " usppa"
 # REFPLTV-1137: DLNA support for xupnp
 DISTRO_FEATURES_append = " dlna"
 
+DISTRO_FEATURES_append_broadband = " referencepltfm "
+DISTRO_FEATURES_append_extender = " referencepltfm "
+
 DISTRO_FEATURES_append_broadband = " ipv6"
 DISTRO_FEATURES_append = " webconfig_bin"
 
