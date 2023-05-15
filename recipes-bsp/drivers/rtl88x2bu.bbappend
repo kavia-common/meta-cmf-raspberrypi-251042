@@ -1,4 +1,4 @@
-SRCREV_dunfell = "66aae0e630e9886acee2386c0623ca479130c8b8"
+SRCREV = "66aae0e630e9886acee2386c0623ca479130c8b8"
 
 do_configure_prepend() {
 	sed -i "s/CONFIG_PLATFORM_ARM_RPI = n/CONFIG_PLATFORM_ARM_RPI = y/g" ${WORKDIR}/git/Makefile
