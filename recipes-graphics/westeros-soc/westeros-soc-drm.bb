@@ -25,6 +25,7 @@ DEBIAN_NOAUTONAME_${PN}-staticdev = "1"
 
 inherit autotools pkgconfig
 
-FILES_${PN} = "${libdir}/*"
+#Commented below line to get "westeros-gl-console" binary into final image.
+#FILES_${PN} = "${libdir}/*"
 
 COMPATIBLE_MACHINE_rpi = "${@bb.utils.contains('MACHINE_FEATURES', 'vc4graphics', '(.*)', 'null', d)}"
