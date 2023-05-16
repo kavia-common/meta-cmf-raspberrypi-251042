@@ -2,8 +2,8 @@ require ccsp_common_rpi.inc
 
 export PLATFORM_RASPBERRYPI_ENABLED="yes"
 
-DEPENDS_remove_dunfell = "hal-gwprovappabs"
-LDFLAGS_remove_dunfell = "-lgwprovappabs"
+DEPENDS_remove = "hal-gwprovappabs"
+LDFLAGS_remove = "-lgwprovappabs"
 
 CFLAGS_append = " -Wno-unused-variable -Wno-sizeof-pointer-memaccess -Wno-unused-parameter -Wno-unused-but-set-variable "
 

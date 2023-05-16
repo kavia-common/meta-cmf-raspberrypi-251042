@@ -36,7 +36,7 @@ do_install_append_broadband() {
 
 }
 
-RDEPENDS_${PN}_append_dunfell = " \
+RDEPENDS_${PN}_append = " \
     lighttpd-module-fastcgi \
     lighttpd-module-proxy \
     "

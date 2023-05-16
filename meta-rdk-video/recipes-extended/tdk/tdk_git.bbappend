@@ -29,8 +29,7 @@ do_configure_prepend () {
 
 do_install_append () {
     install -D -p -m 755 ${S}/platform/raspberrypi/agent/scripts/* ${D}${TDK_TARGETDIR}/
-}
-do_install_append_dunfell() {
+
     sed -i "/export XDG_RUNTIME_DIR=/ c\export XDG_RUNTIME_DIR=/tmp" ${D}${TDK_TARGETDIR}/StartTDK.sh
     sed -i "/export LD_PRELOAD=/ c\export LD_PRELOAD=/usr/lib/libwesteros_gl.so.0" ${D}${TDK_TARGETDIR}/StartTDK.sh
     sed -i '/^export LD_PRELOAD.*/a export WESTEROS_SINK_USE_FREERUN="1"' ${D}${TDK_TARGETDIR}/StartTDK.sh

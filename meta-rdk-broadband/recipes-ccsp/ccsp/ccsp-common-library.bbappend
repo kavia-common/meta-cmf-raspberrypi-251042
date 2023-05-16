@@ -2,13 +2,13 @@ require ccsp_common_rpi.inc
 
 FILESEXTRAPATHS_prepend := "${THISDIR}/${PN}:${THISDIR}/files:"
 
-DEPENDS_append_rpi = " breakpad"
-DEPENDS_append_dunfell = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' safec', " ", d)}"
+DEPENDS_append = " breakpad"
+DEPENDS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' safec', " ", d)}"
 
-CXXFLAGS_append_rpi = " \
-                                -I${STAGING_INCDIR}/breakpad \
-                                -std=c++11 \
-                              "
+CXXFLAGS_append = " \
+    -I${STAGING_INCDIR}/breakpad \
+    -std=c++11 \
+"
 
 SRC_URI_append = " \
     file://ccsp_vendor.h \
@@ -29,20 +29,19 @@ SRC_URI_append_lxcbrc += "\
 "
 
 # we need to patch to code for rpi
-SRC_URI_remove_dunfell = "file://0001-DBusLoop-SSL_state-TLS_ST_OK.patch"
+SRC_URI_remove = "file://0001-DBusLoop-SSL_state-TLS_ST_OK.patch"
 
-SRC_URI_append_dunfell = " file://0001-DBusLoop-SSL_state-TLS_ST_OK.patch;apply=no"
+SRC_URI_append = " file://0001-DBusLoop-SSL_state-TLS_ST_OK.patch;apply=no"
 
-do_rpi_patches_dunfell () {
+do_rpi_patches () {
     cd ${S}
     if [ ! -e patch_applied ]; then
-                 if [ "${@bb.utils.contains('DISTRO_CODENAME', 'dunfell', 'dunfell', '', d)}" = "dunfell" ] ; then
-                              patch -p1 < ${WORKDIR}/0001-DBusLoop-SSL_state-TLS_ST_OK.patch
-                 fi
-       touch patch_applied
+        bbnote "Patching 0001-DBusLoop-SSL_state-TLS_ST_OK.patch"
+        patch -p1 < ${WORKDIR}/0001-DBusLoop-SSL_state-TLS_ST_OK.patch
+        touch patch_applied
     fi
 }
-addtask rpi_patches_dunfell after do_unpack before do_configure
+addtask rpi_patches after do_unpack before do_configure
 
 do_configure_prepend_aarch64() {
 	sed -e '/len/ s/^\/*/\/\//' -i ${S}/source/ccsp/components/common/DataModel/dml/components/DslhObjRecord/dslh_objro_access.c

@@ -21,4 +21,4 @@ EXTRA_OECONF_append_rpi  = " --with-ccsp-platform=bcm --with-ccsp-arch=arm"
 
 DEPENDS += "breakpad-wrapper"
 LDFLAGS += "-lbreakpadwrapper"
-LDFLAGS_append_dunfell = " -lpthread -lcrypto -lsafec-3.5.1"
+LDFLAGS_append = " -lpthread -lcrypto -lsafec-3.5.1"
