@@ -1,6 +1,6 @@
 require ccsp_common_rpi.inc
 
-FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
+FILESEXTRAPATHS_prepend := "${THISDIR}/ccsp-wifi-agent:"
 
 DEPENDS_remove = " opensync-2.4.1"
 DEPENDS_append = " opensync"
