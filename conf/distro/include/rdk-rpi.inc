@@ -54,9 +54,6 @@ DISTRO_FEATURES_remove = "netflix_cryptanium"
 # OCDM CAS support
 DISTRO_FEATURES_append = " external-cas"
 
-# APPARMOR support
-DISTRO_FEATURES_append = " apparmor"
-
 # Containerization support
 DISTRO_FEATURES_append = " build_rfc_enabled"
 
