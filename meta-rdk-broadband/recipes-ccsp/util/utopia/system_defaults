@@ -1102,3 +1102,6 @@ $blockipsec::result=ACCEPT
 
 #VPN_PPTP
 $blockpptp::result=ACCEPT
+
+#Custom Data Model
+custom_data_model_enabled=0
