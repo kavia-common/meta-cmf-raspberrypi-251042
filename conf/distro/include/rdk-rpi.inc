@@ -42,6 +42,10 @@ DISTRO_FEATURES_append = " vendor_class_id_feature"
 DISTRO_FEATURES_append = " ctrlm_voice_sdk"
 DISTRO_FEATURES_append = " blercudaemon"
 
+DISTRO_FEATURES_append = " wifi"
+DISTRO_FEATURES_append = " bluetooth"
+DISTRO_FEATURES_append = " bluez5"
+
 # CMFSUPPORT-897 Rialto recipes in meta-cmf-video
 DISTRO_FEATURES_append = " rialto"
 
