@@ -95,6 +95,10 @@ do_install_append() {
 
     #Remote Management Support
     install -m 0755 ${S}/devicerpi/lib/rdk/run_rm_key.sh   ${D}${base_libdir}/rdk 	
+
+    if ${@bb.utils.contains('DISTRO_FEATURES', 'webconfig_bin', 'true', 'false', d)}; then
+        echo "WEBCONFIG_INTERFACE=erouter0" >> ${D}${sysconfdir}/device.properties
+    fi
 }
 
 do_install_append_broadband-dev() {
