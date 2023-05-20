@@ -80,8 +80,6 @@ PREFERRED_VERSION_gstreamer1.0-plugins-base = "${GST_VERSIONS}"
 PREFERRED_VERSION_gstreamer1.0-plugins-good = "${GST_VERSIONS}"
 PREFERRED_VERSION_gstreamer1.0-plugins-ugly = "${GST_VERSIONS}"
 
-PREFERRED_VERSION_gstreamer1.0-libav_dunfell = "1.14.1"
-
 ### others
 ENABLE_UART = "1"
 

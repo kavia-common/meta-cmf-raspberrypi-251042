@@ -3,7 +3,7 @@ PACKAGECONFIG_remove = " playready provisioning"
 DEPENDS += "atk libgcrypt libwebp"
 
 PACKAGECONFIG_append_rpi = " rpi"
-
+PACKAGECONFIG_remove = "native_audio"
 PACKAGECONFIG[rpi] = "-DUSE_WPEWEBKIT_BACKEND_BCM_RPI=ON,,"
 
 EXTRA_OECMAKE += "${@bb.utils.contains('WPE_BACKEND', 'gstreamergl', '-DUSE_KEY_INPUT_HANDLING_LINUX_INPUT=ON', '', d)}"

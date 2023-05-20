@@ -2,6 +2,8 @@ EXTRA_OECMAKE_remove_rpi = " -DCMAKE_USE_CLEARKEY=1"
 EXTRA_OECMAKE_remove_rpi = " -DCMAKE_USE_WIDEVINE=1"
 EXTRA_OECMAKE_remove_rpi = " -DCMAKE_USE_PLAYREADY=1"
 
+CXXFLAGS += "-DNO_NATIVE_AV -DPLAYBINTEST_WESTEROSSINK"
+
 DEPENDS += "wpe-webkit"
 
 ADDAAMPPLAYER="${@bb.utils.contains("DISTRO_FEATURES", "build_rne", "1", "0", d)}"
