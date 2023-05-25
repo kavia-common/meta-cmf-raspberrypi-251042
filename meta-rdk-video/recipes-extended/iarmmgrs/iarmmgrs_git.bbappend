@@ -48,6 +48,8 @@ do_install_append() {
         install -m 0644 ${WORKDIR}/irmgr.conf ${D}${sysconfdir}/tmpfiles.d/
         install -m 0644 ${WORKDIR}/dsmgr.conf ${D}${sysconfdir}/tmpfiles.d/
     fi
+
+    sed -i '/ExecStart=/a Restart=on-failure' ${D}${systemd_unitdir}/system/dsmgr.service
 }
 
 FILES_${PN}_append = "${@bb.utils.contains('DISTRO_FEATURES', 'lxc-secure-containers', ' ${sysconfdir}/tmpfiles.d/irmgr.conf ', '', d)}"
