@@ -2,6 +2,7 @@ require ccsp_common_rpi.inc
 
 EXTRA_OECONF_remove = " ${@bb.utils.contains('DISTRO_FEATURES', 'rdkb_wan_manager', '--enable-wanmgr', '', d)}"
 
+
 do_install_append() {
     # Config files and scripts
     install -m 644 ${S}/config-arm/CcspCMDM.cfg ${D}${prefix}/ccsp/cm/CcspCMDM.cfg
@@ -13,3 +14,4 @@ do_install_append() {
     rm -f ${D}/usr/include/ccsp/cosa_apis_busutil.h
     rm -f ${D}/usr/include/ccsp/cosa_dml_api_common.h
 }
+FILES_${PN}-ccsp_append = " ${prefix}/ccsp/cm/TR181-CM.XML"
