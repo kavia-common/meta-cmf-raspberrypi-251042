@@ -57,4 +57,5 @@ FILES_${PN} += " \
     ${prefix}/ccsp/wifi/checkwifi.sh \
     ${prefix}/ccsp/wifi/radio_param_def.cfg \
     ${prefix}/ccsp/wifi/bridge_mode.sh \
+    ${prefix}/bin/wifi_events_consumer \
 "
