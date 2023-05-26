@@ -202,7 +202,7 @@ do_install_append_rpi() {
              #setting the path for rtl_json.txt in rdk-v to upload the markers into the server are added newly to include.properties
              echo ""TELEMETRY_JSON_RESPONSE=/opt/rtl_json.txt"" >> ${D}${sysconfdir}/include.properties
              # URL is hard coded for rdk-v to communicate with xconfig server of telemetry markers are added newly to include.properties
-             echo ""P=http://35.155.171.121:9092/loguploader/getSettings"" >> ${D}${sysconfdir}/include.properties
+             echo ""P=https://xconf.rdkcentral.com:19092/loguploader/getSettings"" >> ${D}${sysconfdir}/include.properties
 
 # Give Partition offset size in sector based. 
 #    1 sector = 512
