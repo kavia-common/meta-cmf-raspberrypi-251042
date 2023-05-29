@@ -129,4 +129,5 @@ do_install_append(){
 FILES_${PN}-ccsp += " \
     ${prefix}/ccsp/pam/CcspPandMSsp \
     /fss/gw/usr/sbin/ip \
+    ${prefix}/ccsp/pam/TR181-USGv2.XML \
 "
