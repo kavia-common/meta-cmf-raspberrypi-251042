@@ -2,9 +2,11 @@ FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
 
 SRC_URI += "file://proc-event.cfg"
 
-SRC_URI_append_broadband = " file://remove_unused_modules.cfg"
-SRC_URI_append_broadband = " file://rdkb.cfg"
-
+SRC_URI_append_broadband = " \
+                             file://remove_unused_modules.cfg \
+                             file://rdkb.cfg \
+                             file://rdkb-acm.cfg \
+"
 SRC_URI_append_extender = " file://remove_unused_modules.cfg"
 SRC_URI_append_extender = " \
                             file://rdkb.cfg \
