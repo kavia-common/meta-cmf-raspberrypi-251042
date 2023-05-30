@@ -1064,6 +1064,9 @@ $Atm_NumOfIfcs=1
 #Maximum authentication attempts
 $maxauthreq=5
 
+#AutoReboot is enabled by default
+$AutoReboot=true
+
 #ocsp staple support
 $EnableOCSPStapling=false
 $EnableOCSPCA=false
