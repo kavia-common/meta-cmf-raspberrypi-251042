@@ -56,6 +56,9 @@ DISTRO_FEATURES_append = " bluez5"
 # Disable lxc-container-generator warnings
 DISTRO_FEATURES_NATIVE_append = " disable-lxcgen-warnings"
 
+# Turn OFF the hardening feature.
+DISTRO_FEATURES_NATIVE_remove = " harden_dobby"
+
 # CMFSUPPORT-897 Rialto recipes in meta-cmf-video
 DISTRO_FEATURES_append = " rialto"
 
