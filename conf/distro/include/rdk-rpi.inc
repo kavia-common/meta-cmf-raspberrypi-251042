@@ -53,6 +53,9 @@ DISTRO_FEATURES_append = " wifi"
 DISTRO_FEATURES_append = " bluetooth"
 DISTRO_FEATURES_append = " bluez5"
 
+# Disable lxc-container-generator warnings
+DISTRO_FEATURES_NATIVE_append = " disable-lxcgen-warnings"
+
 # CMFSUPPORT-897 Rialto recipes in meta-cmf-video
 DISTRO_FEATURES_append = " rialto"
 
