@@ -37,6 +37,10 @@ DISTRO_FEATURES_append = " ledmgr"
 DISTRO_FEATURES_append = " build_rne"
 DISTRO_FEATURES_append = " rdk-oss-ssa"
 
+# RDKShell distro is enabled for RDK services
+DISTRO_FEATURES_append = " rdkshell"
+DISTRO_FEATURES_append = " offline_apps"
+
 DISTRO_FEATURES_append = " ctrlm"
 DISTRO_FEATURES_append = " vendor_class_id_feature"
 DISTRO_FEATURES_append = " ctrlm_voice_sdk"
