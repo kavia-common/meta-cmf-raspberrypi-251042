@@ -41,6 +41,9 @@ DISTRO_FEATURES_append = " rdk-oss-ssa"
 DISTRO_FEATURES_append = " rdkshell"
 DISTRO_FEATURES_append = " offline_apps"
 
+# no more onscreen terminal required for RDK services
+DISTRO_FEATURES_append = " systemd-disable-getty"
+
 DISTRO_FEATURES_append = " ctrlm"
 DISTRO_FEATURES_append = " vendor_class_id_feature"
 DISTRO_FEATURES_append = " ctrlm_voice_sdk"
