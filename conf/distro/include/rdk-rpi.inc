@@ -37,6 +37,13 @@ DISTRO_FEATURES_append = " ledmgr"
 DISTRO_FEATURES_append = " build_rne"
 DISTRO_FEATURES_append = " rdk-oss-ssa"
 
+# RDKShell distro is enabled for RDK services
+DISTRO_FEATURES_append = " rdkshell"
+DISTRO_FEATURES_append = " offline_apps"
+
+# no more onscreen terminal required for RDK services
+DISTRO_FEATURES_append = " systemd-disable-getty"
+
 DISTRO_FEATURES_append = " ctrlm"
 DISTRO_FEATURES_append = " vendor_class_id_feature"
 DISTRO_FEATURES_append = " ctrlm_voice_sdk"
@@ -45,6 +52,12 @@ DISTRO_FEATURES_append = " blercudaemon"
 DISTRO_FEATURES_append = " wifi"
 DISTRO_FEATURES_append = " bluetooth"
 DISTRO_FEATURES_append = " bluez5"
+
+# Disable lxc-container-generator warnings
+DISTRO_FEATURES_NATIVE_append = " disable-lxcgen-warnings"
+
+# Turn OFF the hardening feature.
+DISTRO_FEATURES_NATIVE_remove = " harden_dobby"
 
 # CMFSUPPORT-897 Rialto recipes in meta-cmf-video
 DISTRO_FEATURES_append = " rialto"
