@@ -204,6 +204,10 @@ do_install_append_rpi() {
              # URL is hard coded for rdk-v to communicate with xconfig server of telemetry markers are added newly to include.properties
              echo ""P=https://xconf.rdkcentral.com:19092/loguploader/getSettings"" >> ${D}${sysconfdir}/include.properties
 
+             sed -i 's/Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.Telemetry.Enable=false/Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.Telemetry.Enable=true/g' ${D}${sysconfdir}/rfcdefaults/sysint.ini
+             sed -i 's/Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.Telemetry.ConfigURL=""/Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.Telemetry.ConfigURL=https:\/\/xconf.rdkcentral.com:19092\/loguploader\/getT2Settings/g' ${D}${sysconfdir}/rfcdefaults/sysint.ini
+             sed -i -e '$aDevice.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.Telemetry.MTLS.Enable=false' ${D}${sysconfdir}/rfcdefaults/sysint.ini
+
 # Give Partition offset size in sector based. 
 #    1 sector = 512
 # for Ex : Allocating 1GB for partition 
