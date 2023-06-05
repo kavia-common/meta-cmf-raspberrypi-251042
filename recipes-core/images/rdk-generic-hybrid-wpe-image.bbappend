@@ -11,6 +11,7 @@ IMAGE_INSTALL_append = " \
    tr69agent \
    tvsettings \
    tzdata \
+   sysint-conf \
 "
 
 IMAGE_INSTALL_remove = " \
