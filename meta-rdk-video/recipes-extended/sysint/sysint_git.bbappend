@@ -190,7 +190,7 @@ do_install_append_camera(){
         sed -i '/DEVICE_TYPE/c\DEVICE_TYPE=camera' ${D}${sysconfdir}/device.properties
 }
 
-do_install_append_rpi() {
+do_install_append() {
              install -d ${D}${base_libdir}/rdk
              install -m 0755 ${WORKDIR}/bank_image_switch.sh ${D}${base_libdir}/rdk 
              install -m 0755 ${WORKDIR}/deviceInitiatedFWDnld.sh ${D}${base_libdir}/rdk 

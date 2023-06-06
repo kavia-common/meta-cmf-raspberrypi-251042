@@ -14,4 +14,4 @@ do_kvs_patches() {
 		
 addtask kvs_patches after do_unpack before do_compile
 	
-TARGET_CFLAGS_append_rpi += "-DKVS_PLATFORM_RPI"
+TARGET_CFLAGS_append += "-DKVS_PLATFORM_RPI"

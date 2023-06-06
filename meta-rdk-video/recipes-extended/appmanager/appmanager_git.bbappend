@@ -17,7 +17,7 @@ do_rpi_patches() {
 }
 addtask rpi_patches after do_unpack before do_compile
 
-do_install_append_rpi(){
+do_install_append(){
     sed -i -e '/ConditionPathExists/d' ${D}${systemd_unitdir}/system/appmanager.service
     if [ "${@is_spark_disabled(d)}" -eq '0' ]
     then

@@ -2,7 +2,7 @@ PACKAGECONFIG_remove = " playready provisioning"
 
 DEPENDS += "atk libgcrypt libwebp"
 
-PACKAGECONFIG_append_rpi = " rpi"
+PACKAGECONFIG_append = " rpi"
 PACKAGECONFIG_remove = "native_audio"
 PACKAGECONFIG[rpi] = "-DUSE_WPEWEBKIT_BACKEND_BCM_RPI=ON,,"
 

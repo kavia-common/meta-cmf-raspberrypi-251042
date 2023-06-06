@@ -3,7 +3,8 @@ FILESEXTRAPATHS_prepend := "${THISDIR}/${PN}:"
 SRC_URI_append = " \
     file://kill_init.sh \
 "
-do_install_append_rpi() {
+
+do_install_append() {
     if [ -e ${D}/lib/systemd/system/systemd-timesyncd.service ]; then
         sed -i -e 's/^Restart=always/Restart=no/' ${D}/lib/systemd/system/systemd-timesyncd.service
         sed -i -e 's/^WatchdogSec=1min/WatchdogSec=11\nTimeoutSec=10/' ${D}/lib/systemd/system/systemd-timesyncd.service

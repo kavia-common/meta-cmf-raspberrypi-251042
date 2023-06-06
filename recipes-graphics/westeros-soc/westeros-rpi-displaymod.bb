@@ -11,4 +11,4 @@ DEPENDS = "westeros wayland glib-2.0"
 
 inherit autotools pkgconfig
 
-COMPATIBLE_MACHINE_rpi = "${@bb.utils.contains('MACHINE_FEATURES', 'vc4graphics', 'null', '(.*)', d)}"
+COMPATIBLE_MACHINE = "${@bb.utils.contains('MACHINE_FEATURES', 'vc4graphics', 'null', '(.*)', d)}"

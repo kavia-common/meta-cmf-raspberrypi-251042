@@ -8,10 +8,10 @@ AUTOTOOLS_SCRIPT_PATH = "${S}/${SINK_SOC_PATH}/westeros-sink"
 
 LICENSE_LOCATION = "${S}/LICENSE"
 
-CFLAGS_append_rpi = " ${@bb.utils.contains('MACHINE_FEATURES', 'vc4graphics', \
+CFLAGS_append = " ${@bb.utils.contains('MACHINE_FEATURES', 'vc4graphics', \
                     '-DWESTEROS_PLATFORM_DRM', \
                     ' -DWESTEROS_PLATFORM_RPI -DWESTEROS_INVERTED_Y -DBUILD_WAYLAND \
-                      -I${STAGING_INCDIR}/interface/vmcs_host/linux', d)} -x c++"
+                    -I${STAGING_INCDIR}/interface/vmcs_host/linux', d)} -x c++"
 
 CFLAGS_append = " -DWESTEROS_PLATFORM_DRM -x c++"
 
@@ -22,9 +22,7 @@ PACKAGECONFIG = "gst1"
 do_configure_prepend() {
   ln -sf ../../westeros-sink/westeros-sink.c ${AUTOTOOLS_SCRIPT_PATH}
   ln -sf ../../westeros-sink/westeros-sink.h ${AUTOTOOLS_SCRIPT_PATH}
-}
 
-do_configure_prepend_rpi () {
   sed -i -e 's/-lwesteros_simplebuffer_client/-lwesteros_compositor -lwesteros_simplebuffer_client/g' ${AUTOTOOLS_SCRIPT_PATH}/Makefile.am
   ln -sf ../../westeros-sink/westeros-sink.c ${AUTOTOOLS_SCRIPT_PATH}
   ln -sf ../../westeros-sink/westeros-sink.h ${AUTOTOOLS_SCRIPT_PATH}

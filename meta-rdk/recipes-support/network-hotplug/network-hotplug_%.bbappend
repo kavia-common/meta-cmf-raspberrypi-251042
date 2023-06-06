@@ -1,4 +1,4 @@
-do_install_append_rpi() {
+do_install_append() {
     # removing dependency of network@.service on MOCA_INTERACE as raspberry pi does not have MOCA.
     sed -i -e '/device.properties/s/^/#/' ${D}/lib/systemd/system/network@.service
     sed -i -e '/MOCA_INTERFACE/s/^/#/' ${D}/lib/systemd/system/network@.service

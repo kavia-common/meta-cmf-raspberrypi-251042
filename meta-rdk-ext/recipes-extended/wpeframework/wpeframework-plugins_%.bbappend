@@ -7,8 +7,8 @@ inherit coverity
 PACKAGECONFIG_remove = "opencdmi_pr"
 PACKAGECONFIG_remove = "opencdmi_wv"
 
-WPE_SNAPSHOT_DEP_remove_rpi = "${@bb.utils.contains('MACHINE_FEATURES', 'vc4graphics', 'userland', '', d)}"
-WPE_SNAPSHOT_DEP_rpi = "${@bb.utils.contains('MACHINE_FEATURES', 'vc4graphics', '', 'userland', d)}"
+WPE_SNAPSHOT_DEP_remove = "${@bb.utils.contains('MACHINE_FEATURES', 'vc4graphics', 'userland', '', d)}"
+WPE_SNAPSHOT_DEP = "${@bb.utils.contains('MACHINE_FEATURES', 'vc4graphics', '', 'userland', d)}"
 
 PACKAGECONFIG[firmwarecontrol] = "-DPLUGIN_FIRMWARECONTROL=ON,-DPLUGIN_FIRMWARECONTROL=OFF,"
 

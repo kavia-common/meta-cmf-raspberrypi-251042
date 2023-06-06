@@ -1,3 +1,3 @@
-RDEPENDS_packagegroup-rdk-baserootfs_append_rpi = "\
+RDEPENDS_packagegroup-rdk-baserootfs_append = "\
     e2fsprogs-resize2fs \
 "

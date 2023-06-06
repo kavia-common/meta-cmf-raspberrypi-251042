@@ -28,4 +28,4 @@ inherit autotools pkgconfig
 #Commented below line to get "westeros-gl-console" binary into final image.
 #FILES_${PN} = "${libdir}/*"
 
-COMPATIBLE_MACHINE_rpi = "${@bb.utils.contains('MACHINE_FEATURES', 'vc4graphics', '(.*)', 'null', d)}"
+COMPATIBLE_MACHINE = "${@bb.utils.contains('MACHINE_FEATURES', 'vc4graphics', '(.*)', 'null', d)}"

@@ -1,8 +1,8 @@
-RDEPENDS_packagegroup-rdk-media-common_remove_rpi = "\
+RDEPENDS_packagegroup-rdk-media-common_remove = "\
     mfr-data \
 "
 
-RDEPENDS_packagegroup-rdk-media-common_append_rpi = "\
+RDEPENDS_packagegroup-rdk-media-common_append = "\
     ${@bb.utils.contains("DISTRO_FEATURES", "gstreamer1", "gstreamer1.0-libav", "gst-libav", d)} \
     ${@bb.utils.contains("DISTRO_FEATURES", "rdkshell", " rdkshell wpeframework-ui thunder-services", "", d)} \
     ${@bb.utils.contains("DISTRO_FEATURES", "bluez5", "bluez5-bluetoothd","",d)} \
@@ -44,6 +44,6 @@ RDEPENDS_packagegroup-rdk-media-common_remove_ipclient = " \
     thunder-services \
 "
 
-RDEPENDS_packagegroup-rdk-media-common_append_rpi_hybrid = "\
+RDEPENDS_packagegroup-rdk-media-common_append_hybrid = "\
     gstqamtunersrc \
 "

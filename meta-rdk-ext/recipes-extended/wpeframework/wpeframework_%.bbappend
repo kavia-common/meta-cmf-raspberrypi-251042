@@ -3,8 +3,8 @@ DEPENDS += " westeros"
 inherit coverity
 
 # add userland depends only if no vc4graphics enabled also remove userland as meta-wpe won't allow to override
-RDEPENDS_${PN}_remove_rpi = "${@bb.utils.contains('MACHINE_FEATURES', 'vc4graphics', 'userland', '', d)}" 
-RDEPENDS_${PN}_append_rpi = " ${@bb.utils.contains('MACHINE_FEATURES', 'vc4graphics', '', 'userland', d)}"
+RDEPENDS_${PN}_remove = "${@bb.utils.contains('MACHINE_FEATURES', 'vc4graphics', 'userland', '', d)}" 
+RDEPENDS_${PN}_append = " ${@bb.utils.contains('MACHINE_FEATURES', 'vc4graphics', '', 'userland', d)}"
 
 do_install_append () {
   if ${@bb.utils.contains('MACHINE_FEATURES', 'vc4graphics', 'true', 'false', d)}; then

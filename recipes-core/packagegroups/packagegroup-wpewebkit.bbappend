@@ -1,1 +1,1 @@
-RDEPENDS_packagegroup-wpewebkit_rpi += "westeros westeros-sink"
+RDEPENDS_packagegroup-wpewebkit += "westeros westeros-sink"

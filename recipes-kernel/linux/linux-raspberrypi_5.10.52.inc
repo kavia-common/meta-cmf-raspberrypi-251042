@@ -12,6 +12,6 @@ require recipes-kernel/linux/linux-raspberrypi.inc
 
 LIC_FILES_CHKSUM = "file://COPYING;md5=6bc538ed5bd9a7fc9398086aedcd7e46"
 
-KERNEL_EXTRA_ARGS_append_rpi = " DTC_FLAGS='-@ -H epapr'"
+KERNEL_EXTRA_ARGS_append = " DTC_FLAGS='-@ -H epapr'"
 
 KBUILD_DEFCONFIG_raspberrypi4-5.10 ?= "bcm2711_defconfig"

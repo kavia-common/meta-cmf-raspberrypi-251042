@@ -1,4 +1,4 @@
-RDEPENDS_packagegroup-rdk-generic-mediaclient_remove_rpi = "\
+RDEPENDS_packagegroup-rdk-generic-mediaclient_remove = "\
     qtwebkit \
     rdkbrowser \
 "
