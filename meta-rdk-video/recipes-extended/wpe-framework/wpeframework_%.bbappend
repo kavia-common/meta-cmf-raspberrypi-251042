@@ -1,3 +1,11 @@
+DEPENDS += " westeros"
+
+inherit coverity
+
+# add userland depends only if no vc4graphics enabled also remove userland as meta-wpe won't allow to override
+RDEPENDS_${PN}_remove = "${@bb.utils.contains('MACHINE_FEATURES', 'vc4graphics', 'userland', '', d)}" 
+RDEPENDS_${PN}_append = " ${@bb.utils.contains('MACHINE_FEATURES', 'vc4graphics', '', 'userland', d)}"
+
 FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
 
 SRC_URI += "file://rdkshell_keymapping.json \
@@ -6,6 +14,10 @@ SRC_URI += "file://rdkshell_keymapping.json \
            "
 
 do_install_append() {
+    if ${@bb.utils.contains('MACHINE_FEATURES', 'vc4graphics', 'true', 'false', d)}; then
+        sed -i '/Environment="LD_PRELOAD=/ c\Environment="LD_PRELOAD=/usr/lib/libwesteros_gl.so.0"' ${D}${systemd_unitdir}/system/wpeframework.service
+    fi
+
     install -d ${D}${systemd_unitdir}/system/wpeframework.service.d
     install -D -m 0644 ${WORKDIR}/rdkshell_keymapping.json  ${D}${sysconfdir}
     install -D -m 0644 ${WORKDIR}/wpeframework.conf ${D}${systemd_unitdir}/system/wpeframework.service.d/
