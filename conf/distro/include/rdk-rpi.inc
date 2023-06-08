@@ -101,52 +101,52 @@ PREFERRED_VERSION_gstreamer1.0-plugins-ugly = "${GST_VERSIONS}"
 ENABLE_UART = "1"
 
 # RDKBDEV-298 : Add USP Agent support using OBUSPA
-DISTRO_FEATURES_append = " usppa"
+DISTRO_FEATURES_append_broadband = " usppa"
 
 # REFPLTV-1137: DLNA support for xupnp
-DISTRO_FEATURES_append = " dlna"
+DISTRO_FEATURES_append_broadband = " dlna"
 
 DISTRO_FEATURES_append_broadband = " referencepltfm "
 DISTRO_FEATURES_append_extender = " referencepltfm "
 
 DISTRO_FEATURES_append_broadband = " ipv6"
-DISTRO_FEATURES_append = " webconfig_bin"
+DISTRO_FEATURES_append_broadband = " webconfig_bin"
 
-DISTRO_FEATURES_append = " rdkb_cellular_manager"
-DISTRO_FEATURES_append = " rdkb_power_manager"
-DISTRO_FEATURES_append = " rdkb_gpon_manager"
-DISTRO_FEATURES_append = " rdkb_wan_manager"
-DISTRO_FEATURES_append = " rdkb_voice_manager_dmltr104_v2"
-DISTRO_FEATURES_append = " rdkb_xdsl_ppp_manager"
-DISTRO_FEATURES_append = " fwupgrade_manager"
-DISTRO_FEATURES_append = " rdkb_inter_device_manager"
+DISTRO_FEATURES_append_broadband = " rdkb_cellular_manager"
+DISTRO_FEATURES_append_broadband = " rdkb_power_manager"
+DISTRO_FEATURES_append_broadband = " rdkb_gpon_manager"
+DISTRO_FEATURES_append_broadband = " rdkb_wan_manager"
+DISTRO_FEATURES_append_broadband = " rdkb_voice_manager_dmltr104_v2"
+DISTRO_FEATURES_append_broadband = " rdkb_xdsl_ppp_manager"
+DISTRO_FEATURES_append_broadband = " fwupgrade_manager"
+DISTRO_FEATURES_append_broadband = " rdkb_inter_device_manager"
 
 # RDKBDEV-50: Adding DSLite Functionality and related TR-181 DataModel Parameters
-DISTRO_FEATURES_append = " dslite"
+DISTRO_FEATURES_append_broadband = " dslite"
 
 # RDKBDEV-73 : Dynamic DNS : Standardization based on broadband-forum.
-DISTRO_FEATURES_append = " ddns_broadband"
+DISTRO_FEATURES_append_broadband = " ddns_broadband"
 
 # RDKBDEV-83 : Device Gateway Association using Managed Device
-DISTRO_FEATURES_append = " device_gateway_association"
+DISTRO_FEATURES_append_broadband = " device_gateway_association"
 
 # REFPLTB-1546 : WiFi HAL 3.0 support for RPI
-DISTRO_FEATURES_append = " halVersion3"
+DISTRO_FEATURES_append_broadband = " halVersion3"
 
 # RDKBDEV-866: EasyMesh Controller support
-DISTRO_FEATURES_append = " easymesh-controller"
+DISTRO_FEATURES_append_broadband = " easymesh-controller"
 
 # RDKB-40900: RDKB support extender/nonrouter profile
 DISTRO_FEATURES_append_extender = " rdkb_extender"
 
 # RDKB-44824: CoreNetLib move bb file location
-DISTRO_FEATURES_append = " core-net-lib"
+DISTRO_FEATURES_append_broadband = " core-net-lib"
 
 # DKBDEV-1455 : Support Broadband DAC
 DISTRO_FEATURES_append_broadband = " dac"
 
 # REFPLTB-1775: Sky team's fix for erouter0 IP issue
-DISTRO_FEATURES_append = " RbusBuildFlagEnable"
+DISTRO_FEATURES_append_broadband = " RbusBuildFlagEnable"
 
 #MeshAgent support for broadband
 DISTRO_FEATURES_append_broadband = " meshwifi"
