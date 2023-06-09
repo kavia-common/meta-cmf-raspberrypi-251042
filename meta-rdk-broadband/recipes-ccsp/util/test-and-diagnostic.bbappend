@@ -6,3 +6,7 @@ do_install_append () {
        install -m 644 ${S}/scripts/selfheal_reset_counts.sh ${D}/usr/ccsp/tad/selfheal_reset_counts.sh
        install -m 0755 ${S}/scripts/selfheal_aggressive.sh ${D}/usr/ccsp/tad
 }
+FILES_${PN}-ccsp += " \
+                    ${prefix}/ccsp/tad/* \
+                    /fss/gw/usr/ccsp/tad/* \
+                    "
