@@ -60,7 +60,9 @@ DISTRO_FEATURES_NATIVE_append = " disable-lxcgen-warnings"
 DISTRO_FEATURES_NATIVE_remove = " harden_dobby"
 
 # CMFSUPPORT-897 Rialto recipes in meta-cmf-video
+# RDKCMF-8913 fix rialto recipes to fixed revision by default
 DISTRO_FEATURES_append = " rialto"
+DISTRO_FEATURES_append = " rialto_head"
 
 # Disable Thunder Security
 DISTRO_FEATURES_append = " thunder_security_disable"
