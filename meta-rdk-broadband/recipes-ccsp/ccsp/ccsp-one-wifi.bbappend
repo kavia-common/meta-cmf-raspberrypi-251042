@@ -1,6 +1,18 @@
 require ccsp_common_rpi.inc
 
-FILESEXTRAPATHS_prepend := "${THISDIR}/ccsp-wifi-agent:"
+FILESEXTRAPATHS_prepend := "${THISDIR}/ccsp-wifi-agent:${THISDIR}/files:"
+
+SRC_URI_append = " file://0001-REFPLTB-2452-REFPLTB-2474-Added-required-RPI-changes.patch;apply=no"
+
+do_rpi_patches () {
+    cd ${S}
+    if [ ! -e patch_applied ]; then
+        bbnote "Patching 0001-REFPLTB-2452-REFPLTB-2474-Added-required-RPI-changes.patch"
+        patch -p1 < ${WORKDIR}/0001-REFPLTB-2452-REFPLTB-2474-Added-required-RPI-changes.patch
+        touch patch_applied
+    fi
+}
+addtask rpi_patches after do_unpack before do_configure
 
 DEPENDS_remove = " opensync-2.4.1"
 DEPENDS_append = " opensync"
