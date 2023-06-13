@@ -1,0 +1,335 @@
+From 087bdfe12e406573b1bebfb29c6e106b065c740d Mon Sep 17 00:00:00 2001
+From: "keerthana.p" <keerthana_pandurangan@comcast.com>
+Date: Fri, 9 Jun 2023 15:04:40 +0000
+Subject: [PATCH] REFPLTB-2452,REFPLTB-2371 : Need to add new/missing api's in
+ platform & src layer in rdk-wifi-hal
+
+Reason for change : New & Del station cases are implementated for rpi4. so that, wireless clients can be
+connected and disconnected.
+Test Procedure: onewifi process should be in RUNNING state and dm parameters should be loaded properly.
+wireless clients can be connected and disconnected via private vap's.
+Risks: Low
+
+Signed-off-by: keerthana.p <keerthana_pandurangan@comcast.com>
+Change-Id: Icd46c7a418b346954f1ecff29bef294596cdd4b2
+---
+ platform/raspberry-pi/platform_pi.c | 46 ++++++++++++++++++++++-
+ src/wifi_hal.c                      |  3 +-
+ src/wifi_hal_nl80211.c              |  2 +-
+ src/wifi_hal_nl80211_events.c       | 58 +++++++++++++++++++++++++++++
+ src/wifi_hal_nl80211_utils.c        | 23 ++++++++++--
+ 5 files changed, 125 insertions(+), 7 deletions(-)
+
+diff --git a/platform/raspberry-pi/platform_pi.c b/platform/raspberry-pi/platform_pi.c
+index eeae3fb..c1b52e3 100644
+--- a/platform/raspberry-pi/platform_pi.c
++++ b/platform/raspberry-pi/platform_pi.c
+@@ -1,113 +1,155 @@
+ #include <stddef.h>
++#include <string.h>
++#include <stdlib.h>
+ #include "wifi_hal_priv.h"
+ #include "wifi_hal.h"
+ 
+-int platform_preinit()
++int platform_pre_init()
+ {
++    wifi_hal_dbg_print("%s:%d \n",__func__,__LINE__);    
+     return 0;
+ }
+ 
+-int platform_postinit(wifi_vap_info_map_t *vap_map)
++int platform_post_init(wifi_vap_info_map_t *vap_map)
+ {
++    wifi_hal_dbg_print("%s:%d \n",__func__,__LINE__);    
++    system("brctl addif brlan0 wlan0");
++    system("brctl addif brlan0 wlan1");
+     return 0;
+ }
+ 
++
+ int platform_set_radio(wifi_radio_index_t index, wifi_radio_operationParam_t *operationParam)
+ {
++    wifi_hal_dbg_print("%s:%d \n",__func__,__LINE__);    
+     return 0;
+ }
+ 
+ int platform_set_radio_pre_init(wifi_radio_index_t index, wifi_radio_operationParam_t *operationParam)
+ {
++    wifi_hal_dbg_print("%s:%d \n",__func__,__LINE__);    
+     return 0;
+ }
+ 
+ int platform_create_vap(wifi_radio_index_t index, wifi_vap_info_map_t *map)
+ {
++    wifi_hal_dbg_print("%s:%d \n",__func__,__LINE__);    
+     return 0;
+ }
+ 
+ int nvram_get_vap_enable_status(bool *vap_enable, int vap_index)
+ {
++    wifi_hal_dbg_print("%s:%d \n",__func__,__LINE__);    
+     return 0;
+ }
+ 
+ int nvram_get_current_security_mode(wifi_security_modes_t *security_mode,int vap_index)
+ {
++    wifi_hal_dbg_print("%s:%d \n",__func__,__LINE__);    
+     return 0;
+ }
+ 
+ int platform_get_keypassphrase_default(char *password, int vap_index)
+ {
++    wifi_hal_dbg_print("%s:%d \n",__func__,__LINE__);   
++    /*password is not sensitive,won't grant access to real devices*/
++    strcpy(password,"rdk@1234");
+     return 0;
+ }
+ 
+ int platform_get_ssid_default(char *ssid, int vap_index)
+ {
++    wifi_hal_dbg_print("%s:%d \n",__func__,__LINE__);   
++    sprintf(ssid,"RPI_RDKB-AP%d",vap_index);
+     return 0;
+ }
+ 
+ int platform_get_wps_pin_default(char *pin)
+ {
++    wifi_hal_dbg_print("%s:%d \n",__func__,__LINE__);  
++    /* dummy pin value */
++    strcpy(pin,"45276453"); 
+     return 0;
+ }
+ 
+ int platform_wps_event(wifi_wps_event_t data)
+ {
++    wifi_hal_dbg_print("%s:%d \n",__func__,__LINE__);  
+     return 0;
+ }
+ 
+ int platform_get_country_code_default(char *code)
+ {
++    wifi_hal_dbg_print("%s:%d \n",__func__,__LINE__);  
++    strcpy(code,"US");
+     return 0;
+ }
+ 
+ int nvram_get_current_password(char *l_password, int vap_index)
+ {
++    wifi_hal_dbg_print("%s:%d \n",__func__,__LINE__); 
++    /*password is not sensitive,won't grant access to real devices*/
++    strcpy(l_password,"rdk@1234");
+     return 0;
+ }
+ 
+ int nvram_get_current_ssid(char *l_ssid, int vap_index)
+ {
++    wifi_hal_dbg_print("%s:%d \n",__func__,__LINE__); 
++    sprintf(l_ssid,"RPI_RDKB-AP%d",vap_index);
+     return 0;
+ }
+ 
+ int platform_pre_create_vap(wifi_radio_index_t index, wifi_vap_info_map_t *map)
+ {
++    wifi_hal_dbg_print("%s:%d \n",__func__,__LINE__);    
+     return 0;
+ }
+ 
+ int platform_flags_init(int *flags)
+ {
++    wifi_hal_dbg_print("%s:%d \n",__func__,__LINE__);    
+     return 0;
+ }
+ 
+ int platform_get_aid(void* priv, u16* aid, const u8* addr)
+ {
++    wifi_hal_dbg_print("%s:%d \n",__func__,__LINE__);    
+     return 0;
+ }
+ 
+ int platform_free_aid(void* priv, u16* aid)
+ {
++    wifi_hal_dbg_print("%s:%d \n",__func__,__LINE__);    
+     return 0;
+ }
+ 
+ int platform_sync_done(void* priv)
+ {
++    wifi_hal_dbg_print("%s:%d \n",__func__,__LINE__);    
+     return 0;
+ }
+ 
+ int platform_get_channel_bandwidth(wifi_radio_index_t index,  wifi_channelBandwidth_t *channelWidth)
+ {
++    wifi_hal_dbg_print("%s:%d \n",__func__,__LINE__);    
+     return 0;
+ }
+ 
+ int platform_update_radio_presence(void)
+ {
++    wifi_hal_dbg_print("%s:%d \n",__func__,__LINE__);    
+     return 0;
+ }
+ 
+ int nvram_get_mgmt_frame_power_control(int vap_index, int* output_dbm)
+ {
++    wifi_hal_dbg_print("%s:%d \n",__func__,__LINE__);    
+     return 0;
+ }
++
++int platform_get_radius_key_default(char *radius_key)
++{
++    wifi_hal_dbg_print("%s:%d \n",__func__,__LINE__);    
++    return 0;	
++}
+diff --git a/src/wifi_hal.c b/src/wifi_hal.c
+index 0b8c09d..0076804 100644
+--- a/src/wifi_hal.c
++++ b/src/wifi_hal.c
+@@ -496,11 +496,12 @@ INT wifi_hal_setRadioOperatingParameters(wifi_radio_index_t index, wifi_radio_op
+         wifi_hal_error_print("%s:%d:Failed to update radio\n", __func__, __LINE__);
+         goto reload_config;
+     }
+-
++#if !defined(_PLATFORM_RASPBERRYPI_)
+     // Call Vendor HAL
+     if (wifi_setRadioDfsAtBootUpEnable(index,operationParam->DfsEnabledBootup) != 0) {
+         wifi_hal_dbg_print("%s:%d:Failed to Enable DFSAtBootUp on radio %d\n", __func__, __LINE__, index);
+     }
++#endif    
+ 
+ Exit:
+     if ((set_radio_params_fn = get_platform_set_radio_fn()) != NULL) {
+diff --git a/src/wifi_hal_nl80211.c b/src/wifi_hal_nl80211.c
+index 3684ad7..cf8d786 100644
+--- a/src/wifi_hal_nl80211.c
++++ b/src/wifi_hal_nl80211.c
+@@ -5702,7 +5702,7 @@ int wifi_drv_sta_disassoc(void *priv, const u8 *own_addr, const u8 *addr, u16 re
+ 
+     wifi_hal_dbg_print("%s:%d: Enter %s %d\n", __func__, __LINE__, to_mac_str(addr, mac_str), reason);
+ 
+-#if 0
++#if defined(_PLATFORM_RASPBERRYPI_)
+     wifi_device_callbacks_t *callbacks;
+ 
+     callbacks = get_hal_device_callbacks();
+diff --git a/src/wifi_hal_nl80211_events.c b/src/wifi_hal_nl80211_events.c
+index 8c6f23a..9ae0481 100644
+--- a/src/wifi_hal_nl80211_events.c
++++ b/src/wifi_hal_nl80211_events.c
+@@ -41,6 +41,55 @@ int no_seq_check(struct nl_msg *msg, void *arg)
+     return NL_OK;
+ }
+ 
++#if defined(_PLATFORM_RASPBERRYPI_)
++static void nl80211_new_station_event(wifi_interface_info_t *interface, struct nlattr **tb)
++{
++    union wpa_event_data event;
++    unsigned char *ies = NULL;
++    size_t ies_len = 0;
++    struct nlattr *attr;
++    mac_address_t mac;
++    mac_addr_str_t mac_str;
++    if ((attr = tb[NL80211_ATTR_MAC]) == NULL) {
++        wifi_hal_error_print("%s:%d: mac attribute not present ... dropping\n", __func__, __LINE__);
++        return;
++    }
++    memcpy(mac, nla_data(attr), sizeof(mac_address_t));
++    if (tb[NL80211_ATTR_IE]) {
++        ies = nla_data(tb[NL80211_ATTR_IE]);
++        ies_len = nla_len(tb[NL80211_ATTR_IE]);
++    } else {
++        wifi_hal_error_print("%s:%d:ie attribute not present\n", __func__, __LINE__);
++        return;
++    }
++    wifi_hal_error_print("%s:%d: New station:%s, sending event: EVENT_ASSOC\n", __func__, __LINE__,
++        to_mac_str(mac, mac_str));
++    os_memset(&event, 0, sizeof(event));
++    event.assoc_info.reassoc = 0;
++    event.assoc_info.req_ies = ies;
++    event.assoc_info.req_ies_len = ies_len;
++    event.assoc_info.addr = mac;
++    wpa_supplicant_event(&interface->u.ap.hapd, EVENT_ASSOC, &event);
++}
++
++static void nl80211_del_station_event(wifi_interface_info_t *interface, struct nlattr **tb)
++{
++    union wpa_event_data event;
++    struct nlattr *attr;
++    mac_address_t mac;
++    mac_addr_str_t mac_str;
++    if ((attr = tb[NL80211_ATTR_MAC]) == NULL) {
++        wifi_hal_error_print("%s:%d: mac attribute not present ... dropping\n", __func__, __LINE__);
++        return;
++    }
++    memcpy(mac, nla_data(attr), sizeof(mac_address_t));
++    wifi_hal_error_print("%s:%d: DEL station:%s, sending event: EVENT_DISASSOC\n", __func__, __LINE__,
++        to_mac_str(mac, mac_str));
++    os_memset(&event, 0, sizeof(event));
++    event.disassoc_info.addr = mac;
++    wpa_supplicant_event(&interface->u.ap.hapd, EVENT_DISASSOC, &event);
++}
++#endif
+ static void nl80211_frame_tx_status_event(wifi_interface_info_t *interface, struct nlattr **tb)
+ {
+     struct nlattr *frame, *addr, *cookie, *ack, *attr;
+@@ -870,6 +919,15 @@ static void nl80211_vendor_event(wifi_interface_info_t *interface,
+ static void do_process_drv_event(wifi_interface_info_t *interface, int cmd, struct nlattr **tb)
+ {
+     switch (cmd) {
++#if defined(_PLATFORM_RASPBERRYPI_) 
++    case NL80211_CMD_NEW_STATION:
++        nl80211_new_station_event(interface, tb);
++        break;
++
++    case NL80211_CMD_DEL_STATION:
++        nl80211_del_station_event(interface, tb);
++        break;
++#endif
+     case NL80211_CMD_FRAME_TX_STATUS:
+         nl80211_frame_tx_status_event(interface, tb);
+         break;
+diff --git a/src/wifi_hal_nl80211_utils.c b/src/wifi_hal_nl80211_utils.c
+index 05352c4..26535a0 100644
+--- a/src/wifi_hal_nl80211_utils.c
++++ b/src/wifi_hal_nl80211_utils.c
+@@ -38,9 +38,22 @@
+ 
+ wifi_interface_name_idex_map_t interface_index_map[] = {
+ #ifdef RASPBERRY_PI_PORT
+-    {1, 0,  "wlan1",   "brlan1",    0,   14,     "mesh_sta_2g"},
+-    {2, 1,  "wlan2",   "brlan0",    0,    0,      "private_ssid_2g"},
+-    {3, 2,  "wlan3",   "brlan112",  0,   12,      "mesh_backhaul_2g"},
++    {0, 0,  "wlan0",     "brlan0",    0,    0,     "private_ssid_2g"},
++    {1, 1,  "wlan1",     "brlan0",    0,    1,      "private_ssid_5g"},
++    {0, 0,  "wlan2",     "brlan1",    0,    2,      "iot_ssid_2g"},
++    {1, 1,  "wlan3",     "brlan1",    0,    3,      "iot_ssid_5g"},
++    {0, 0,  "wlan4",     "brlan2",    0,    4,      "hotspot_open_2g"},
++    {1, 1,  "wlan5",     "brlan3",    0,    5,      "hotspot_open_5g"},
++    {0, 0,  "wlan6",     "br1an4",    0,    6,      "lnf_psk_2g"},
++    {1, 1,  "wlan7",     "brlan3",    0,    7,      "lnf_psk_5g"},
++    {0, 0,  "wlan8",     "brlan4",    0,    8,      "hotspot_secure_2g"},
++    {1, 1,  "wlan9",     "brlan5",    0,    9,      "hotspot_secure_5g"},
++    {0, 0,  "wlan10",    "br1an6",    0,    10,     "lnf_radius_2g"},
++    {1, 1,  "wlan11",    "br1an6",    0,    11,     "lnf_radius_5g"},
++    {0, 0,  "wlan12",    "brlan2",    0,    12,     "mesh_backhaul_2g"},
++    {1, 1,  "wlan13",    "brlan3",    0,    13,     "mesh_backhaul_5g"},
++    {0, 0,  "wlan14",    "brlan2",    0,    14,     "mesh_sta_2g"},
++    {1, 1,  "wlan15",    "brlan2",    0,    15,     "mesh_sta_5g"},
+ #endif
+ 
+ #ifdef TCXB7_PORT // for Broadcom based platforms
+@@ -195,6 +208,10 @@ static radio_interface_mapping_t l_radio_interface_map[] = {
+     { 0, 1, "radio2", "wlan2"},
+ #endif
+ 
++#ifdef RASPBERRY_PI_PORT
++    { 0, 0, "radio1", "wlan0"},
++    { 1, 1, "radio2", "wlan1"},
++#endif
+ };
+ 
+ const wifi_driver_info_t  driver_info = {
+-- 
+2.17.1
+
