@@ -5,7 +5,7 @@
 RDEPENDS_packagegroup-rdk-oss-broadband_append = " \
     iw \
     wireless-tools \
-    hostapd \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'OneWifi', ' ', ' hostapd', d)} \
     linux-firmware-ralink \
     crda \
     ebtables \
