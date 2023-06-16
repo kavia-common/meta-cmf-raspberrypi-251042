@@ -15,7 +15,10 @@ SRC_URI_append = " 		 \
     file://hostapd_start.sh \
     file://defconfig \
     file://backup_checkup_hostapd.sh \
-    file://hostapd-*.conf \
+    file://hostapd-2G.conf \
+    file://hostapd-5G.conf \
+    file://hostapd-bhaul2G.conf \
+    file://hostapd-bhaul5G.conf \
     file://hostapd_init.sh \
     file://hostapd_opensync.sh \
 "
@@ -40,7 +43,10 @@ do_install_append() {
     install -m 755 ${WORKDIR}/hostapd1.conf ${D}/usr/ccsp/wifi/
     install -m 755 ${WORKDIR}/hostapd4.conf ${D}/usr/ccsp/wifi/
     install -m 755 ${WORKDIR}/hostapd5.conf ${D}/usr/ccsp/wifi/
-    install -m 755 ${WORKDIR}/hostapd-*.conf ${D}/usr/ccsp/wifi/
+    install -m 755 ${WORKDIR}/hostapd-2G.conf ${D}/usr/ccsp/wifi/
+    install -m 755 ${WORKDIR}/hostapd-5G.conf ${D}/usr/ccsp/wifi/
+    install -m 755 ${WORKDIR}/hostapd-bhaul2G.conf ${D}/usr/ccsp/wifi/
+    install -m 755 ${WORKDIR}/hostapd-bhaul5G.conf ${D}/usr/ccsp/wifi/
     install -m 755 ${WORKDIR}/sec_file.txt ${D}${sysconfdir}
     install -m 755 ${WORKDIR}/bw_file.txt ${D}${sysconfdir}
     install -m 644 ${WORKDIR}/hostapd.service ${D}${systemd_unitdir}/system/
@@ -83,7 +89,10 @@ FILES_${PN} += " \
 	${prefix}/ccsp/wifi/hostapd1.conf \
 	${prefix}/ccsp/wifi/hostapd4.conf \
 	${prefix}/ccsp/wifi/hostapd5.conf \
-	${prefix}/ccsp/wifi/hostapd-*.conf \
+	${prefix}/ccsp/wifi/hostapd-2G.conf \
+	${prefix}/ccsp/wifi/hostapd-5G.conf \
+	${prefix}/ccsp/wifi/hostapd-bhaul2G.conf \
+	${prefix}/ccsp/wifi/hostapd-bhaul5G.conf \
 "
 
 FILES_${PN}_extender += " \
