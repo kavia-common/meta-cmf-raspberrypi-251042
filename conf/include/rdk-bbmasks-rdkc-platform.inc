@@ -1,6 +1,7 @@
 BBMASK .= "|meta-cmf/recipes-common/rdkversion/"
 BBMASK .= "|meta-cmf/recipes-core/dbus/gdbus-client/"
 BBMASK .= "|meta-cmf/recipes-extended/smartmon/"
+BBMASK .= "|meta-cmf/recipes-support/omi/"
 
 BBMASK .= "|meta-cmf-video/recipes-extended/rialto/"
 BBMASK .= "|meta-cmf-video/recipes-extended/xdial/"
