@@ -79,6 +79,12 @@ DISTRO_FEATURES_append = " build_rfc_enabled"
 # Turn ON and OFF the hardening feature.
 DISTRO_FEATURES_NATIVE_append=" harden_dobby"
 
+# FOG support
+DISTRO_FEATURES_append = " enable-fog"
+
+# Enable Storage Manager support for FOG
+DISTRO_FEATURES_append = " storage_sdc"
+
 HOSTTOOLS += " python python2.7"
 
 # globally disables this feature (for all images supported)
