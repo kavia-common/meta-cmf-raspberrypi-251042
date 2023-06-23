@@ -16,6 +16,7 @@ do_install_append() {
         echo "Environment=\"WESTEROS_GL_USE_REFRESH_LOCK=1\"" >> ${D}${systemd_unitdir}/system/wpeframework.service.d/wpeframework.conf
     fi
     echo "RDKSHELL_COMPOSITOR_TYPE=surface" >> ${D}${sysconfdir}/wpeframework/WPEFramework.env
+    echo "SESSION_SERVER_ENV_VARS=\"XDG_RUNTIME_DIR=/tmp;RIALTO_SINKS_RANK=0;GST_REGISTRY=/tmp/rialto-server-gstreamer-cache.bin;WAYLAND_DISPLAY=wayland-0\"" >> ${D}${sysconfdir}/wpeframework/WPEFramework.env
 }
 
 do_install_append_raspberrypi4() {
