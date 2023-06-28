@@ -1,4 +1,4 @@
-From e64c0acfe2f6ed8fa1f03e250185bd1e467858a5 Mon Sep 17 00:00:00 2001
+From 36fa32ac5d4fc75b15e456d7c37bfe643f9de18f Mon Sep 17 00:00:00 2001
 From: "keerthana.p" <keerthana_pandurangan@comcast.com>
 Date: Fri, 9 Jun 2023 15:19:36 +0000
 Subject: [PATCH] REFPLTB-2452,REFPLTB-2474 : Added required RPI changes in
@@ -12,28 +12,14 @@ Risks: Low
 Signed-off-by: keerthana.p <keerthana_pandurangan@comcast.com>
 Change-Id: Ic563153bc64d33b6692c36e45f95a4c9f6e9fa91
 ---
- source/stats/wifi_monitor.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ source/stats/wifi_monitor.c | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/source/stats/wifi_monitor.c b/source/stats/wifi_monitor.c
-index e287d91..c26d01d 100644
+index 5db74b0..a521722 100644
 --- a/source/stats/wifi_monitor.c
 +++ b/source/stats/wifi_monitor.c
-@@ -4626,11 +4626,12 @@ int device_disassociated(int ap_index, char *mac, int reason)
-         push_event_to_ctrl_queue(&greylist_data, sizeof(greylist_data), wifi_event_type_hal_ind, wifi_event_radius_greylist);
- 
-     }
-+#if !defined(_PLATFORM_RASPBERRYPI_) && !defined(_PLATFORM_TURRIS_)
-     if (active_sta_connection_status(ap_index, mac) == false) {
-         wifi_util_dbg_print(WIFI_MON,"%s:%d: sta[%s] not connected with ap:[%d]\r\n", __func__, __LINE__, mac, ap_index);
-         return 0;
-     }
--
-+#endif
-     memset(&data, 0, sizeof(wifi_monitor_data_t));
-     data.id = msg_id++;
- 
-@@ -5110,10 +5111,8 @@ int init_wifi_monitor()
+@@ -5124,10 +5124,8 @@ int init_wifi_monitor()
  #if CCSP_COMMON
      wifi_hal_newApAssociatedDevice_callback_register(device_associated);
      wifi_vapstatus_callback_register(vapstatus_callback);

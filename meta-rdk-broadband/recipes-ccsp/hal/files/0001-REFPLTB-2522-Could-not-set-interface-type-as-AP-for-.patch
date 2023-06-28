@@ -1,0 +1,40 @@
+From 6ff23c83a196caf72f94e97d7b8bb0193fa07080 Mon Sep 17 00:00:00 2001
+From: "keerthana.p" <keerthana_pandurangan@comcast.com>
+Date: Mon, 26 Jun 2023 12:31:12 +0000
+Subject: [PATCH] REFPLTB-2522 : Could not set interface type as AP for certain
+ wifi drivers
+
+Reason for change : Enabling the wifi interface after setting the type as AP.
+Test Procedure: onewifi systemd service should be in RUNNING state and dm parameters should be loaded properly.
+wireless clients can be connected and disconnected via private vap's.
+Risks: Low
+
+Signed-off-by: keerthana.p <keerthana_pandurangan@comcast.com>
+Change-Id: I31e44a5b5fbb3c515ed11c1fd572ebdbe7f5020c
+---
+ src/wifi_hal_nl80211.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/wifi_hal_nl80211.c b/src/wifi_hal_nl80211.c
+index 833d9e4..051e23e 100644
+--- a/src/wifi_hal_nl80211.c
++++ b/src/wifi_hal_nl80211.c
+@@ -3769,7 +3769,6 @@ int nl80211_init_primary_interfaces()
+             wifi_hal_error_print("%s:%d: Error updating dev:%d no primary interfaces exist\n", __func__, __LINE__, radio->index);
+             return -1;
+         }
+-        nl80211_interface_enable(primary_interface->name, true);
+ 
+         interface = get_private_vap_interface(radio);
+         if (interface == NULL) {
+@@ -3789,6 +3788,7 @@ int nl80211_init_primary_interfaces()
+                 __func__, __LINE__, interface->name, radio->index, strerror(-ret));
+             return -1;
+         }
++        nl80211_interface_enable(primary_interface->name, true);
+     }
+ 
+     return 0;
+-- 
+2.17.1
+
