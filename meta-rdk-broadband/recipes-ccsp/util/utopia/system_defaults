@@ -1105,3 +1105,7 @@ $DLCaStoreEnabled=false
 #Setting LastRebootReason
 $X_RDKCENTRAL-COM_LastRebootReason=unknown
 $X_RDKCENTRAL-COM_LastRebootCounter=0
+
+#cloud capable
+$cloud_capable_flag=0
+
