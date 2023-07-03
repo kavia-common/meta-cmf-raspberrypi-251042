@@ -123,6 +123,9 @@ DISTRO_FEATURES_append_broadband = " rdkb_xdsl_ppp_manager"
 DISTRO_FEATURES_append_broadband = " fwupgrade_manager"
 DISTRO_FEATURES_append_broadband = " rdkb_inter_device_manager"
 
+# Fix MeshAgent build errors
+DISTRO_FEATURES_append_broadband = " WanFailOverSupportEnable"
+
 # RDKBDEV-50: Adding DSLite Functionality and related TR-181 DataModel Parameters
 DISTRO_FEATURES_append_broadband = " dslite"
 
