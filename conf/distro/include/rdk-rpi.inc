@@ -162,6 +162,9 @@ DISTRO_FEATURES_append_broadband = " HOSTAPD_2_10"
 # OneWifi feature
 DISTRO_FEATURES_append_broadband = " OneWifi"
 
+# RDKBDEV-942 RdkGponManager: Modify as per new WAN Manager Design
+DISTRO_FEATURES_append_broadband = " WanManagerUnificationEnable"
+
 SESSIONMGR_WS_RPC_ENABLE = "1"
 
 #Enable voice stack
