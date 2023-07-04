@@ -1,12 +1,14 @@
 FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
 
 SRC_URI_append = " file://0001-REFPLTB-2452-REFPLTB-2371-Need-to-add-new-missing-ap.patch;apply=no"
+SRC_URI_append = " file://0001-REFPLTB-2522-Could-not-set-interface-type-as-AP-for-.patch;apply=no"
 
 do_rpi_patches () {
     cd ${S}/../
     if [ ! -e patch_applied ]; then
         bbnote "Patching 0001-REFPLTB-2452-REFPLTB-2371-Need-to-add-new-missing-ap.patch"
         patch -p1 < ${WORKDIR}/0001-REFPLTB-2452-REFPLTB-2371-Need-to-add-new-missing-ap.patch
+        patch -p1 < ${WORKDIR}/0001-REFPLTB-2522-Could-not-set-interface-type-as-AP-for-.patch
         touch patch_applied
     fi
 }
