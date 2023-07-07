@@ -1,5 +1,20 @@
 #!/bin/sh
 
+
+##Added workaround fix for LAN connection issue
+
+ETH_INTERFACE=`ifconfig eth0 | grep eth0 | wc -l`
+if [ $ETH_INTERFACE == 1 ] ; then
+      ifconfig eth0 down
+      ip link set dev eth0 name eth1
+fi
+
+ETH_INTERFACE=`ifconfig eth1 | grep eth1 | wc -l`
+if [ $ETH_INTERFACE == 1 ] ; then
+      ifconfig eth1 up
+      brctl addif brlan0 eth1
+fi
+
 ##################### wlan0 for private 2.4GHz wifi ##################
 echo "reloading wifi drivers"
 wifi_driver_count=`lsmod | grep cfg80211 | grep -v rfkill  | xargs | cut -d ' ' -f3`
