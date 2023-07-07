@@ -21,5 +21,7 @@ EXTRA_OECONF_append  = " --with-ccsp-platform=bcm --with-ccsp-arch=arm"
 
 DEPENDS += "breakpad-wrapper"
 LDFLAGS += "-lbreakpadwrapper"
-LDFLAGS_append = " -lpthread -lcrypto -lsafec-3.5.1"
 EXTRA_OECONF_remove_kirkstone  = " --with-ccsp-platform=bcm --with-ccsp-arch=arm"
+
+LDFLAGS_append = " -lpthread -lcrypto"
+LDFLAGS_append = "${@bb.utils.contains('DISTRO_FEATURES', 'dunfell', ' -lsafec-3.5.1',' -lsafec',d)}"
