@@ -26,6 +26,7 @@
                 <!-- Inspector -->
 		<Rule direction="HostToContainer" port="10002" protocol="tcp"/>
 		<Rule direction="ContainerToHost" port="9998" protocol="tcp"/>
+		<Rule direction="ContainerToHost" port="3474" protocol="tcp"/>
             </PortForwarding>
         </Network>
         <Dbus enable="true"></Dbus>
