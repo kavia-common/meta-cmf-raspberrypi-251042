@@ -50,4 +50,5 @@ profile audiocapturemgr /usr/bin/audiocapturemgr flags=(attach_disconnected) {
     /etc/ssl/openssl.cnf r,
     /usr/share/zoneinfo/Universal r,
     /etc/security/caps/process-capabilities.json r,
+    /home/root/lxresui/static/moreChannels/ChannelData.json,
 }
