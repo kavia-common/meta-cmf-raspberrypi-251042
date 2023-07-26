@@ -23,3 +23,18 @@
  		os_get_reltime(&sta->connected_time);
  		accounting_sta_start(hapd, sta);
  	}
+--- git/source/hostap-2.10/src/ap/sta_info.c	2023-07-26 14:25:48.795969680 +0000
++++ git/source/hostap-2.10/src/ap/sta_info.c	2023-07-26 14:25:18.872137949 +0000
+@@ -135,8 +135,12 @@
+ 	s = hapd->sta_hash[STA_HASH(sta->addr)];
+ 	if (s == NULL) return;
+ 	if (os_memcmp(s->addr, sta->addr, 6) == 0) {
++#ifdef _PLATFORM_RASPBERRYPI_
++		wpa_printf(MSG_DEBUG, "Unable to connect clients with same mac address to both radio's if below code is allowed" );//TO-DO : fix in proper place
++#else
+ 		hapd->sta_hash[STA_HASH(sta->addr)] = s->hnext;
+ 		return;
++#endif	
+ 	}
+ 
+ 	while (s->hnext != NULL &&
