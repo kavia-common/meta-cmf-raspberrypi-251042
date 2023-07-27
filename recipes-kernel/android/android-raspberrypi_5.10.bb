@@ -8,5 +8,6 @@ KERNEL_VERSION_SANITY_SKIP="1"
 require android-raspberrypi_5.10.inc
 
 SRC_URI += "file://powersave.cfg \
-             file://android-drivers.cfg \
+            file://android-drivers.cfg \
+            file://disable_nnp_lsm_check.patch \
             "
