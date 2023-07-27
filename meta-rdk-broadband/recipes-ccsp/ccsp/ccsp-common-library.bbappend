@@ -118,9 +118,11 @@ do_install_append_class-target () {
     sed -i "/log_psm.db.sh/d" ${D}${systemd_unitdir}/system/PsmSsp.service
 
     sed -i "/device.properties/a ExecStartPre=/bin/sh -c '(/usr/ccsp/utopiaInitCheck.sh)'"  ${D}${systemd_unitdir}/system/CcspPandMSsp.service
-    sed -i "/PROCESS_RESTART_LOG/a ExecStartPost=/bin/sh  -c '(/usr/ccsp/wifi/bridge_mode.sh)'" ${D}${systemd_unitdir}/system/ccspwifiagent.service
-    sed -i "/always/a TimeoutSec=300" ${D}${systemd_unitdir}/system/ccspwifiagent.service
-
+    DISTRO_OneWiFi_ENABLED="${@bb.utils.contains('DISTRO_FEATURES','OneWifi','true','false',d)}"
+    if [ $DISTRO_OneWiFi_ENABLED = 'false' ]; then
+      sed -i "/PROCESS_RESTART_LOG/a ExecStartPost=/bin/sh  -c '(/usr/ccsp/wifi/bridge_mode.sh)'" ${D}${systemd_unitdir}/system/ccspwifiagent.service
+      sed -i "/always/a TimeoutSec=300" ${D}${systemd_unitdir}/system/ccspwifiagent.service
+    fi
     sed -i "/Description=CcspCrSsp service/a After=disable_systemd_restart_param.service" ${D}${systemd_unitdir}/system/CcspCrSsp.service
 
     #snmp module support
