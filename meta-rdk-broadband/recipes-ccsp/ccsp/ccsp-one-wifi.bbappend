@@ -37,4 +37,5 @@ FILES_${PN} += " \
     ${prefix}/ccsp/wifi/checkwifi.sh \
     ${prefix}/ccsp/wifi/bridge_mode.sh \
     ${prefix}/ccsp/wifi/onewifi_pre_start.sh \
+    /usr/bin/wifi_events_consumer \
 "
