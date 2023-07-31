@@ -173,8 +173,6 @@ DISTRO_FEATURES_append = " t4hworkaround"
 
 #Enable ripple and firebolt
 DISTRO_FEATURES_append_hybrid = " enable_firebolt_compliance_tdk"
-DISTRO_FEATURES_append_hybrid = " ripple2.0"
 DISTRO_FEATURES_append_client = " enable_firebolt_compliance_tdk"
-DISTRO_FEATURES_append_client = " ripple2.0"
 DISTRO_FEATURES_remove_raspberrypi3 = " enable_firebolt_compliance_tdk"
 DISTRO_FEATURES_remove_raspberrypi3 = " ripple2.0"
