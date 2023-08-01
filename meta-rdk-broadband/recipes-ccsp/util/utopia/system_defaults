@@ -1106,6 +1106,6 @@ $DLCaStoreEnabled=false
 $X_RDKCENTRAL-COM_LastRebootReason=unknown
 $X_RDKCENTRAL-COM_LastRebootCounter=0
 
-#cloud capable
-$cloud_capable_flag=0
+#cloud enable
+$cloud_enable_flag=1
 
