@@ -4,6 +4,7 @@ BBMASK .= "|meta-cmf/recipes-extended/smartmon/"
 BBMASK .= "|meta-cmf/recipes-support/omi/"
 
 BBMASK .= "|meta-cmf-video/recipes-extended/rialto/"
+BBMASK .= "|meta-cmf-video/recipes-extended/ripple/"
 BBMASK .= "|meta-cmf-video/recipes-extended/xdial/"
 
 BBMASK .= "|meta-cmf-raspberrypi/meta-rdk/recipes-common/rfc/"
