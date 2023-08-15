@@ -13,7 +13,6 @@ IMAGE_INSTALL += " \
 	gstqamtunersrc \
 	rdkapps \
         tvsettings \
-        tzdata \
 "
 
 IMAGE_INSTALL_remove = " \
