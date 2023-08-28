@@ -43,6 +43,8 @@ profile audiocapturemgr /usr/bin/audiocapturemgr flags=(attach_disconnected) {
     /usr/lib/libbreakpadwrapper.so.0.0.0 rm,
     /usr/lib/libaudiocapturemgr.so.0.0.0 rm,
     /usr/lib/libIARMBus.so.0.0.0 rm,
+    /usr/lib/libnghttp2.so.14.16.1 rm,
+    /usr/lib/libcares.so.2.4.0 rm,
     /proc/*/comm r,
     /opt/logs/CapDebug.txt w,
     /opt/secure/RFC/tr181store.ini r,
@@ -50,6 +52,5 @@ profile audiocapturemgr /usr/bin/audiocapturemgr flags=(attach_disconnected) {
     /etc/ssl/openssl.cnf r,
     /usr/share/zoneinfo/Universal r,
     /etc/security/caps/process-capabilities.json r,
-    /home/root/lxresui/static/moreChannels/ChannelData.json,
     /tmp/acm_ip_out_* w,
 }
