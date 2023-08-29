@@ -13,7 +13,6 @@ IMAGE_INSTALL_append = " \
    tr69hostif \
    tr69agent \
    tvsettings \
-   tzdata \
 "
 
 IMAGE_INSTALL_remove = " \

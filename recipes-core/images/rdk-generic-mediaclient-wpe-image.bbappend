@@ -12,7 +12,6 @@ IMAGE_INSTALL_append = " \
    alsa-utils \
    alsa-lib \
    tvsettings \
-   tzdata \
 "
 
 IMAGE_INSTALL_remove = " \
