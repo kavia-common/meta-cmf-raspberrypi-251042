@@ -207,6 +207,9 @@ do_install_append() {
              sed -i 's/Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.Telemetry.Enable=false/Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.Telemetry.Enable=true/g' ${D}${sysconfdir}/rfcdefaults/sysint.ini
              sed -i 's/Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.Telemetry.ConfigURL=""/Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.Telemetry.ConfigURL=https:\/\/xconf.rdkcentral.com:19092\/loguploader\/getT2Settings/g' ${D}${sysconfdir}/rfcdefaults/sysint.ini
              sed -i -e '$aDevice.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.Telemetry.MTLS.Enable=false' ${D}${sysconfdir}/rfcdefaults/sysint.ini
+             sed -i -e '$aDevice.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.XDial.Enable=true' ${D}${sysconfdir}/rfcdefaults/sysint.ini
+             sed -i -e '$aDevice.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.XDial.DynamicAppList=true' ${D}${sysconfdir}/rfcdefaults/sysint.ini
+             sed -i -e '$aDevice.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.XDial.AppList=youtube:youtubetv:youtubekids' ${D}${sysconfdir}/rfcdefaults/sysint.ini
 
 # Give Partition offset size in sector based. 
 #    1 sector = 512
