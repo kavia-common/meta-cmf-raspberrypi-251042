@@ -210,6 +210,8 @@ do_install_append() {
              sed -i -e '$aDevice.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.XDial.Enable=true' ${D}${sysconfdir}/rfcdefaults/sysint.ini
              sed -i -e '$aDevice.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.XDial.DynamicAppList=true' ${D}${sysconfdir}/rfcdefaults/sysint.ini
              sed -i -e '$aDevice.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.XDial.AppList=youtube:youtubetv:youtubekids' ${D}${sysconfdir}/rfcdefaults/sysint.ini
+             sed -i -e '$aDevice.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.Dobby.WPE.Enable=true' ${D}${sysconfdir}/rfcdefaults/sysint.ini
+             sed -i -e '$aDevice.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.Dobby.Cobalt.Enable=true' ${D}${sysconfdir}/rfcdefaults/sysint.ini
 
 # Give Partition offset size in sector based. 
 #    1 sector = 512
