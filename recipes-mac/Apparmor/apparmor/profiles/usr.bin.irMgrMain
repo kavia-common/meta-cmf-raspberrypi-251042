@@ -68,6 +68,8 @@ profile irMgrMain /usr/bin/irMgrMain flags=(attach_disconnected) {
     /usr/lib/libasound.so.2.0.0 rm,
     /usr/lib/libRDKMfrLib.so.0.0.0 rm,
     /usr/lib/libIARMBus.so.0.0.0 rm,
+    /usr/lib/libnghttp2.so.14.16.1 rm,
+    /usr/lib/libcares.so.2.4.0 rm,
     /usr/bin/tr181 rixm,
     /proc/*/comm r,
     /opt/logs/CapDebug.txt w,
