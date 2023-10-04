@@ -1,0 +1,40 @@
+Index: git/Source/cryptography/implementation/OpenSSL/Cipher.cpp
+===================================================================
+--- git.orig/Source/cryptography/implementation/OpenSSL/Cipher.cpp
++++ git/Source/cryptography/implementation/OpenSSL/Cipher.cpp
+@@ -134,7 +134,7 @@ private:
+                     } else {
+                         result = len;
+                         // Note: EVP_CipherFinal_ex() can still write to the output buffer!
+-                        if (EVP_CipherFinal_ex(_context, (output + len), &len) == 0) {
++                        if (EVP_CipherFinal_ex(_context, (output + result), &len) == 0) {
+                             TRACE_L1(_T("EVP_CipherFinal_ex() failed"));
+                             result = 0;
+                         } else {
+Index: git/Source/cryptography/implementation/OpenSSL/Hash.cpp
+===================================================================
+--- git.orig/Source/cryptography/implementation/OpenSSL/Hash.cpp
++++ git/Source/cryptography/implementation/OpenSSL/Hash.cpp
+@@ -80,7 +80,7 @@ namespace Operation {
+             return (EVP_DigestUpdate(ctx, d, cnt));
+         }
+         static int Final(EVP_MD_CTX* ctx, unsigned char* sig, size_t* siglen) {
+-            uint32_t siglen32 = (*siglen);
++            uint32_t siglen32 = 0;
+             int rv = EVP_DigestFinal(ctx, sig, &siglen32);
+             (*siglen) = siglen32;
+             return (rv);
+Index: git/Source/cryptography/implementation/OpenSSL/Vault.cpp
+===================================================================
+--- git.orig/Source/cryptography/implementation/OpenSSL/Vault.cpp
++++ git/Source/cryptography/implementation/OpenSSL/Vault.cpp
+@@ -180,7 +180,8 @@ uint16_t Vault::Cipher(bool encrypt, con
+         EVP_CipherInit_ex(ctx, EVP_aes_128_ctr(), nullptr, reinterpret_cast<const unsigned char*>(_vaultKey.data()), iv, encrypt);
+         EVP_CipherUpdate(ctx, outputBuffer, &outLen, inputBuffer, inputSize);
+         totalLen += outLen;
+-        EVP_EncryptFinal_ex(ctx, (outputBuffer + outLen), &outLen);
++        outLen = 0;
++        EVP_EncryptFinal_ex(ctx, (output + totalLen), &outLen);
+         totalLen += outLen;
+ 
+         EVP_CIPHER_CTX_cleanup(ctx);
