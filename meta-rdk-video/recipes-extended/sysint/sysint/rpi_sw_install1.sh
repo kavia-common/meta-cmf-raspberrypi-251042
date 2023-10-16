@@ -20,7 +20,7 @@ tftpDownload () {
  echo "Downloading already deployed checksum file from server $cloudFWFile"
  mkdir -p checksum
  cd checksum                                         
- check_sum=$(echo "$cloudFWFile" | cut -f 1 -d '.')
+ check_sum=$(echo "$cloudFWFile")
  check_sum_file="${check_sum}.txt"
  echo "tftp download checksum file"                          
  echo "checksum file to download is $check_sum_file"
@@ -81,7 +81,7 @@ httpDownload () {
     echo "Downloading already deployed checksum file from server $cloudFWFile"
     mkdir -p checksum
     cd checksum
-    check_sum=$(echo "$cloudFWFile" | cut -f 1 -d '.')
+    check_sum=$(echo "$cloudFWFile")
     check_sum_file="${check_sum}_hmac.txt"
     echo "HTTP CURL URL is curl -w %{http_code} '$cloudFWLocation/$check_sum_file' -o '$check_sum_file'"
     eval curl -w %{http_code} '$cloudFWLocation/$check_sum_file' -o '$check_sum_file'
