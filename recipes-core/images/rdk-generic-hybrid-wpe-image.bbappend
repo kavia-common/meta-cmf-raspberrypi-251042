@@ -10,7 +10,6 @@ IMAGE_INSTALL_append = " \
    tr69hostif \
    tr69agent \
    tvsettings \
-   sysint-conf \
 "
 
 IMAGE_INSTALL_remove = " \
