@@ -50,14 +50,15 @@
                 <Variable>WARNINGREPORTING_FILENAME=/tmp/warningreportingbuffer</Variable>
                 <Variable>WARNINGREPORTING_DOORBELL=/tmp/warningreportingbuffer.doorbell</Variable>
 	</Environment>
-	<SeccompProfile>defaultSeccompProfile</SeccompProfile>
         <CGroupSettings>
-            <!--400MB-->
-            <MemoryLimit>414572800</MemoryLimit>
+            <!--600MB-->
+            <MemoryLimit>629145600</MemoryLimit>
             <!--200M-->
             <GpuMemoryLimit>209715200</GpuMemoryLimit>
             <DeviceCgroup>
+		    <DevicesAllow name="/dev/vchiq">c 243:0 rw</DevicesAllow>
 		    <DevicesAllow name="/dev/dri/card0">c 226:0 rw</DevicesAllow>
+		    <DevicesAllow name="/dev/dri/card1">c 226:1 rw</DevicesAllow>
                     <DevicesAllow name="/dev/video10">c 81:4 rw</DevicesAllow>
                     <DevicesAllow name="/dev/video11">c 81:1 rw</DevicesAllow>
                     <DevicesAllow name="/dev/video12">c 81:5 rw</DevicesAllow>
@@ -71,6 +72,7 @@
                     <DevicesAllow name="/dev/snd/pcmC0D0p">c 116:16 rw</DevicesAllow>
                     <DevicesAllow name="/dev/snd/pcmC1D0p">c 116:48 rw</DevicesAllow>
                     <DevicesAllow name="/dev/snd/timer">c 116:33 rw</DevicesAllow>
+		    <DevicesAllow name="/dev/dri/renderD128">c 226:128 rw</DevicesAllow>
 	    </DeviceCgroup>
 	    <!-- Devices where the major/minor IDs may change -->
             <DynamicDevices>
@@ -150,7 +152,7 @@
                 <Entry type="dir">
                     <Source>/opt/secure/</Source>
                     <Destination>/opt/secure/</Destination>
-                    <Options>bind,rw,nosuid,nodev,noexec</Options>
+                    <Options>bind,ro,nosuid,nodev,noexec</Options>
                 </Entry>
                 <Entry type="dir">
                     <Source>/etc/ssl/certs</Source>
@@ -170,7 +172,7 @@
 		<Entry type="file">
 		    <Source>/tmp/rdkshell_display</Source>
                     <Destination>/tmp/rdkshell_display</Destination>
-                    <Options>bind,nosuid,nodev,noexec</Options>
+                    <Options>bind,rw,nosuid,nodev,noexec</Options>
 	        </Entry>
                 <Entry type="file">
                     <Source>/tmp/video</Source>

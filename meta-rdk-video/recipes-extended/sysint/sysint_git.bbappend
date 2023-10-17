@@ -210,7 +210,7 @@ do_install_append() {
              sed -i -e '$aDevice.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.XDial.Enable=true' ${D}${sysconfdir}/rfcdefaults/sysint.ini
              sed -i -e '$aDevice.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.XDial.DynamicAppList=true' ${D}${sysconfdir}/rfcdefaults/sysint.ini
              sed -i -e '$aDevice.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.XDial.AppList=youtube:youtubetv:youtubekids' ${D}${sysconfdir}/rfcdefaults/sysint.ini
-
+                                                    
 # Give Partition offset size in sector based. 
 #    1 sector = 512
 # for Ex : Allocating 1GB for partition 
@@ -218,6 +218,11 @@ do_install_append() {
 #    sector size for 1GB = (1024*1024*1024)*2/512 = 4194304 sectors
 #    Finally need to give partition size offset is 4194304 for 1GB partiton allocation.
              echo "PART_SIZE_OFFSET=4194304" >> ${D}${sysconfdir}/device.properties
+}
+
+do_install_append_raspberrypi4() {       
+             sed -i -e '$aDevice.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.Dobby.WPE.Enable=true' ${D}${sysconfdir}/rfcdefaults/sysint.ini
+             sed -i -e '$aDevice.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.Dobby.Cobalt.Enable=true' ${D}${sysconfdir}/rfcdefaults/sysint.ini
 }
 
 SYSTEMD_SERVICE_${PN}_remove = " virtual-moca-iface.service dropbear.service"
