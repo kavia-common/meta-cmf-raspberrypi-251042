@@ -18,11 +18,14 @@
 ##########################################################################
 [Unit]
 Description=Wifi Dnl802.11 interface
+Before=network.target
+Wants=network.target
 
 [Service]
-Type=oneshot
+ExecStartPre=/lib/rdk/configure_wpa_supplicant.sh
+Type=forking
 RemainAfterExit=yes
-ExecStart=/usr/sbin/wpa_supplicant -B -Dnl80211 -iwlan0 -c /etc/wpa_supplicant.conf
+ExecStart=/usr/sbin/wpa_supplicant -B -Dnl80211 -iwlan0 -c /opt/secure/wifi/wpa_supplicant.conf -P/var/run/wpa_supplicant/wlan0.pid
 
 [Install]
 WantedBy=multi-user.target

@@ -20,7 +20,7 @@ PREFERRED_PROVIDER_libevent = "libevent"
 PREFERRED_PROVIDER_virtual/iarmmgrs-hal = "iarmmgrs-hal-raspberrypi"
 PREFERRED_PROVIDER_virtual/devicesettings-hal = "devicesettings-hal-raspberrypi"
 PREFERRED_PROVIDER_virtual/gst-plugins-playersinkbin ?= "gst-plugins-playersinkbin-rpi"
-PREFERRED_PROVIDER_virtual/wifi-hal ?= "wifi-client-hal-raspberrypi"
+PREFERRED_PROVIDER_virtual/wifi-hal ?= "wifi-hal-generic"
 PREFERRED_PROVIDER_virtual/mfrlib ?= "mfrlibs-rpi"
 PREFERRED_PROVIDER_virtual/mfrfwlib ?= "fwupgrade-lib"
 
