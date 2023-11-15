@@ -17,10 +17,14 @@
             <Limit type="RLIMIT_NPROC" hard="300" soft="300" />
             <Limit type="RLIMIT_RTPRIO" hard="0" soft="0" />
         </ResourceLimits>
-	<Network type="nat">
+        <Thunder enable="true" trusted="true"></Thunder>
+        <Network type="nat">
             <IPv6 enable="true"/>
             <IPv4 enable="true"/>
             <DNSMasq enable="true"/>
+            <PortForwarding enable="true" localhostmasquerade="true">
+                 <Rule direction="ContainerToHost" port="56889" protocol="tcp"/>
+            </PortForwarding>
         </Network>
         <Dbus enable="true"></Dbus>
         <Logging type="journald">
@@ -36,6 +40,7 @@
 		<Variable>GST_VIRTUAL_SD_DISP_WIDTH=1920</Variable>
 		<Variable>GST_VIRTUAL_SD_DISP_HEIGHT=1080</Variable>
 		<Variable>AAMP_ENABLE_AUDIO_DESC=true</Variable>
+		<Variable>WESTEROS_SINK_USE_FREERUN=1</Variable>
 		<Variable>do_not_change_display=true</Variable>
 		<Variable>SAGEBIN_PATH=/usr/bin/</Variable>
 		<Variable>LD_LIBRARY_PATH=/usr/lib:/usr/lib/wpeframework/plugins</Variable>

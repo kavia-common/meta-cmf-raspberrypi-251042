@@ -22,7 +22,7 @@
 			<IPv6 enable="true"/>
 			<IPv4 enable="true"/>
 			<DNSMasq enable="true"/>
-			<PortForwarding enable="true">
+			<PortForwarding enable="true" localhostmasquerade="true">
 				<!-- Inspector -->
 				<Rule direction="HostToContainer" port="10001" protocol="tcp"/>
 				<Rule direction="ContainerToHost" port="9998" protocol="tcp"/>
@@ -40,6 +40,7 @@
 			<Variable>GST_VIRTUAL_DISP_HEIGHT=1080</Variable>
 			<Variable>GST_VIRTUAL_SD_DISP_WIDTH=1920</Variable>
 			<Variable>GST_VIRTUAL_SD_DISP_HEIGHT=1080</Variable>
+			<Variable>WESTEROS_SINK_USE_FREERUN=1</Variable>
 			<Variable>AAMP_ENABLE_AUDIO_DESC=true</Variable>
 			<Variable>do_not_change_display=true</Variable>
 			<Variable>SAGEBIN_PATH=/usr/bin/</Variable>
@@ -162,6 +163,11 @@
 					<Source>/tmp/HtmlApp/</Source>
 					<Destination>/tmp/HtmlApp</Destination>
 					<Options>bind,nosuid,nodev,ro</Options>					
+				</Entry>
+				<Entry type="file">
+					<Source>/opt/aamp.cfg</Source>
+					<Destination>/opt/aamp.cfg</Destination>
+					<Options>bind,nosuid,nodev,noexec</Options>
 				</Entry>
 				<Entry type="file">
 					<Source>/tmp/communicator</Source>
